@@ -1,0 +1,61 @@
+# Setup and the tests on Windows, macOS and Linux. The stand-in Claude (mockroom/tests/fake_claude.py) answers every
+# call, so this needs no login and spends nothing.
+name: test
+on: [push, pull_request, workflow_dispatch]
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: { python-version: "3.13" }
+      - uses: actions/setup-node@v5
+        with: { node-version: "22" }
+      - name: setup.ps1 (Windows PowerShell 5.1, the shell setup.cmd uses)
+        shell: powershell
+        run: .\setup.ps1 -NonInteractive -SkipClaude
+      - name: setup made the shortcuts and started the room
+        shell: powershell
+        run: |
+          foreach ($p in @("$([Environment]::GetFolderPath('Desktop'))\Mock Room.lnk",
+                           "$([Environment]::GetFolderPath('Programs'))\Mock Room.lnk",
+                           "$([Environment]::GetFolderPath('Startup'))\Mock Room server.lnk")) {
+            if (-not (Test-Path $p)) { throw "missing $p" }
+          }
+          if (-not (Test-Path profile\resume.md)) { throw "profile templates weren't copied" }
+          (Invoke-WebRequest -UseBasicParsing http://127.0.0.1:8765/).StatusCode
+      - name: checks and tests
+        run: python -X utf8 mockroom/tests/run.py
+      - name: browser smoke test
+        shell: bash
+        run: |
+          cd mockroom/tests && npm install --no-audit --no-fund && npx playwright install chromium && cd ../..
+          PYTHON=python node mockroom/tests/room_smoke.js
+
+  linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: { python-version: "3.12" }
+      - uses: actions/setup-node@v5
+        with: { node-version: "22" }
+      - run: ./setup.sh --non-interactive --skip-claude
+      - run: python -X utf8 mockroom/tests/run.py
+      - name: browser tests
+        run: |
+          cd mockroom/tests && npm install --no-audit --no-fund && npx playwright install --with-deps chromium && cd ../..
+          # These three load leetcode.com itself, which blocks datacenter IPs; they run on your own machine.
+          xvfb-run -a python -X utf8 mockroom/tests/run.py --e2e --skip=pair_e2e,pair_keys,pair_vim
+
+  macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: { python-version: "3.13" }
+      - uses: actions/setup-node@v5
+        with: { node-version: "22" }
+      - run: ./setup.sh --non-interactive --skip-claude
+      - run: python -X utf8 mockroom/tests/run.py

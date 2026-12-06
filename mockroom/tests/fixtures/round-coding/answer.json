@@ -1,0 +1,105 @@
+{
+ "title": "Longest run under a limit",
+ "approach": "The brute force tries every start, extends to every end, and keeps a running sum. That's O(n²), which is too slow for 100,000 transactions. Every amount is positive, so adding an element only raises the sum and removing one from the left only lowers it. That means a sliding window works: add `amounts[right]`, then drop items from the left while the total is over the limit. After that the window `[left..right]` is the longest valid run ending at `right`, so you record its length. Hold one invariant at the top of every pass: `total` equals the sum of `amounts[left..right-1]`, and every element is added exactly once. The left pointer moves at most n times over the whole run, so time is O(n) and space is O(1).",
+ "plan": [
+  "Set `best = 0`, `total = 0`, `left = 0`. The window starts empty, so nothing has been added yet.",
+  "Loop `for right, amount in enumerate(amounts)` and add `amount` to `total`. This is the only place anything gets added.",
+  "Shrink with `while total > limit`: subtract `amounts[left]` and move `left` forward.",
+  "After the shrink, the window fits, so update `best` with `right - left + 1`.",
+  "Trace Example 1 by hand. The window should be [4,2,1,1] when right=7, so best becomes 4. Then trace limit=0, where the window empties every time and the answer stays 0."
+ ],
+ "code": "def longest_run(amounts: list[int], limit: int) -> int:\n    best = 0\n    total = 0\n    left = 0\n    for right, amount in enumerate(amounts):\n        total += amount\n        # Amounts are positive, so dropping from the left only lowers the total.\n        while total > limit:\n            total -= amounts[left]\n            left += 1\n        best = max(best, right - left + 1)\n    return best\n\n\nif __name__ == \"__main__\":\n    assert longest_run([3, 1, 2, 7, 4, 2, 1, 1, 5], 8) == 4\n    assert longest_run([10, 20], 5) == 0\n    assert longest_run([], 5) == 0\n    assert longest_run([1, 2, 3], 0) == 0\n    assert longest_run([5], 5) == 1\n    assert longest_run([5], 4) == 0\n    assert longest_run([1, 2, 3], 100) == 3\n    assert longest_run([9, 1, 1, 9], 2) == 2\n    assert longest_run([1] * 100_000, 1_000_000_000) == 100_000\n    assert longest_run([10_000] * 100_000, 50_000) == 5\n    print(\"all tests passed\")",
+ "notes": [
+  {
+   "match": "total = 0",
+   "text": "The window starts empty; the loop adds every element, index 0 included, exactly once."
+  },
+  {
+   "match": "for right, amount in enumerate(amounts):",
+   "text": "The for loop owns `right`, and each amount is added once on this line."
+  },
+  {
+   "match": "while total > limit:",
+   "text": "A `while`, not an `if`: one big amount like the 7 can mean dropping several items from the left."
+  },
+  {
+   "match": "best = max(best, right - left + 1)",
+   "text": "Record the length after the shrink, when the window is known to fit. The window `left..right` holds `right - left + 1` items."
+  }
+ ],
+ "requirements": [
+  {
+   "requirement": "Return the length of the longest run of consecutive transactions with total at most the limit (Example 1 → 4)",
+   "part": 1,
+   "how": "The sliding window keeps the longest fitting run that ends at each `right` and takes the max over all of them.",
+   "yours": "missed",
+   "note": "Returns 3 on Example 1: `right - left` is one short: the window `amounts[left..right]` has `right - left + 1` items, so every length comes out one too small."
+  },
+  {
+   "requirement": "Return 0 when no run fits (Example 2: [10, 20], limit 5)",
+   "part": 1,
+   "how": "Each amount by itself is over the limit, so the window empties every pass and `best` stays 0.",
+   "yours": "met",
+   "note": "Every amount is over the limit, so the window empties each pass and the length recorded is 0 (the off-by-one happens to be harmless here)."
+  },
+  {
+   "requirement": "An empty amounts list returns 0",
+   "part": 0,
+   "how": "The loop never runs and `best` stays 0.",
+   "yours": "met",
+   "note": "The loop never runs and `best` stays 0."
+  },
+  {
+   "requirement": "A limit of 0 returns 0",
+   "part": 0,
+   "how": "Every amount is positive, so each one is removed right after it's added and the length recorded is 0.",
+   "yours": "met",
+   "note": "Each amount is removed right after it's added, so 0 is recorded."
+  },
+  {
+   "requirement": "Single-element lists and lists where the whole run fits (e.g. [5] with limit 5 → 1, [1,2,3] with limit 100 → 3)",
+   "part": 1,
+   "how": "Nothing gets shrunk, so `best` ends at `len(amounts)`.",
+   "yours": "missed",
+   "note": "`[5]` with limit 5 returns 0 and `[1, 2, 3]` with limit 100 returns 2: `right - left` is one short: the window `amounts[left..right]` has `right - left + 1` items, so every length comes out one too small."
+  },
+  {
+   "requirement": "Fast enough for 100,000 amounts",
+   "part": 1,
+   "how": "Each index is added once and removed at most once, so the work is O(n).",
+   "yours": "met",
+   "note": "Each index is added once and removed at most once: O(n)."
+  }
+ ],
+ "fixes": [
+  {
+   "match": "best = max(best, right - left)",
+   "problem": "`right - left` is one short: the window `amounts[left..right]` has `right - left + 1` items, so every length comes out one too small. Example 1 returns 3 instead of 4.",
+   "fix": "`best = max(best, right - left + 1)`. Check a length formula on a one-element window: left == right should give 1."
+  }
+ ],
+ "complexity": "O(n) time: `right` moves forward n times, and `left` only moves forward and never passes `right + 1`. That makes at most n subtractions across the whole run, not n per step. O(1) extra space: three integers.",
+ "followups": [
+  {
+   "question": "What if amounts can be negative (refunds)?",
+   "answer": "The window breaks, because removing from the left can raise the total, so shrinking isn't safe. Use prefix sums P instead. For each j you need the smallest i with P[i] ≥ P[j] − limit. Keep a running prefix maximum, which never decreases, and binary search it for O(n log n) total."
+  },
+  {
+   "question": "Explain precisely why the inner while loop doesn't make this O(n²).",
+   "answer": "Count the moves over the whole run. Each `left += 1` removes one element that was added once, and `left` never goes backward. So the inner loop runs at most n times in total across all n outer passes, which gives O(n) amortized."
+  },
+  {
+   "question": "How would you count the number of runs with total at most the limit instead of the longest?",
+   "answer": "Use the same window. After shrinking, every run that ends at `right` and starts anywhere in `[left..right]` fits, so add `right - left + 1` to a counter each pass. It's still O(n)."
+  },
+  {
+   "question": "How would you return the run itself rather than its length?",
+   "answer": "Whenever `right - left + 1` beats `best`, also save `(left, right)`. At the end, return `amounts[l:r+1]`, or an empty list if `best` is 0."
+  }
+ ],
+ "lang": "python",
+ "verified": true,
+ "check_output": "all tests passed",
+ "model": "opus",
+ "written": "2026-01-15T10:40:00"
+}

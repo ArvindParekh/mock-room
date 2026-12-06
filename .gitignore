@@ -1,0 +1,30 @@
+# Your keys
+.env
+.env.*
+!.env.example
+
+# Your practice: everything the app writes about you stays on your machine and out of git
+data/*
+!data/problems.tsv
+!data/blocks.tsv
+!data/practice.json
+sessions/
+profile/*.md
+!profile/README.md
+companies/*.md
+!companies/_template.md
+reps/sets/*
+!reps/sets/.gitkeep
+
+# Generated
+__pycache__/
+*.pyc
+node_modules/
+.DS_Store
+# Notes /prep writes while you learn (the two shipped ones stay)
+map/notes/*.md
+!map/notes/README.md
+!map/notes/dsa-protocol.md
+# Your local Claude Code settings
+.claude/settings.local.json
+*.log

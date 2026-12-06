@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Pair settings</title>
+<style>
+  :root { --bg: #0b0b10; --line: rgba(255, 255, 255, 0.08); --text: #f2f2f5; --text-2: rgba(242, 242, 245, 0.7);
+    --text-3: rgba(242, 242, 245, 0.5); --mint: #34e3ac; --amber: #ff9a4d; --ease: cubic-bezier(0.32, 0.72, 0, 1); }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--text); }
+  body { font: 400 14px/1.5 "Geist", ui-sans-serif, system-ui, sans-serif; -webkit-font-smoothing: antialiased; min-width: 360px; }
+  main { max-width: 520px; margin: 0 auto; padding: 28px 24px 32px; }
+  h1 { margin: 0 0 4px; font-size: 22px; font-weight: 500; letter-spacing: -0.02em; display: flex; align-items: center; gap: 10px; }
+  .mark { width: 18px; height: 18px; border-radius: 50%; background: radial-gradient(circle at 36% 32%, #b9e3ff, #5d8bff 34%, #2b3cff 72%, #0b0b14);
+    box-shadow: 0 0 14px -2px rgba(93, 139, 255, 0.7); }
+  .sub { margin: 0 0 22px; color: var(--text-2); }
+  h2 { margin: 24px 0 8px; font-size: 13px; font-weight: 500; color: var(--text-2); }
+  .status { display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border-radius: 14px; background: rgba(255, 255, 255, 0.03);
+    box-shadow: inset 0 0 0 1px var(--line); color: var(--text-2); }
+  .status .dot { flex: none; width: 8px; height: 8px; margin-top: 7px; border-radius: 50%; background: var(--text-3); }
+  .status[data-tone="good"] .dot { background: var(--mint); box-shadow: 0 0 10px var(--mint); }
+  .status[data-tone="warn"] .dot { background: var(--amber); box-shadow: 0 0 10px var(--amber); }
+  .status b { color: var(--text); font-weight: 500; }
+  .status p { margin: 0; }
+  code { font: 12.5px "Geist Mono", ui-monospace, monospace; padding: 0.1em 0.4em; border-radius: 6px; background: rgba(255, 255, 255, 0.07); }
+  .choices { display: grid; gap: 6px; }
+  label.choice { display: grid; grid-template-columns: 18px 1fr; gap: 10px; padding: 11px 13px; border-radius: 13px; cursor: pointer;
+    box-shadow: inset 0 0 0 1px var(--line); transition: background-color 160ms ease, box-shadow 160ms ease; }
+  label.choice:hover { background: rgba(255, 255, 255, 0.03); }
+  label.choice:has(input:checked) { background: rgba(255, 255, 255, 0.05); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18); }
+  label.choice input { margin: 3px 0 0; accent-color: #f2f2f5; }
+  label.choice b { display: block; font-weight: 500; }
+  label.choice span { color: var(--text-2); font-size: 13px; }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 11px 13px; border-radius: 13px; box-shadow: inset 0 0 0 1px var(--line); }
+  .row + .row { margin-top: 6px; }
+  .row span { color: var(--text-2); font-size: 13px; }
+  .row b { display: block; font-weight: 500; color: var(--text); font-size: 14px; }
+  input[type="number"] { width: 90px; height: 32px; padding: 0 10px; border: 0; border-radius: 10px; color: var(--text); background: rgba(255, 255, 255, 0.06);
+    box-shadow: inset 0 0 0 1px var(--line); font: inherit; }
+  input[type="checkbox"] { width: 18px; height: 18px; accent-color: #f2f2f5; }
+  button.link { border: 0; padding: 0; background: none; color: var(--text); font: inherit; text-decoration: underline; text-decoration-color: rgba(255,255,255,0.25);
+    text-underline-offset: 3px; cursor: pointer; }
+  kbd { display: inline-block; min-width: 20px; padding: 1px 6px; border-radius: 6px; font: 12px "Geist Mono", ui-monospace, monospace; text-align: center;
+    background: rgba(255, 255, 255, 0.08); box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.08); }
+  .fine { margin-top: 22px; font-size: 12.5px; color: var(--text-3); }
+  .keys { border-radius: 13px; box-shadow: inset 0 0 0 1px var(--line); }
+  .keys div { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 9px 13px; font-size: 13px; color: var(--text-2); }
+  .keys div + div { border-top: 1px solid var(--line); }
+  .keys div > span:last-child { display: inline-flex; gap: 3px; flex-shrink: 0; }
+  .keys-note { margin: 8px 2px 0; font-size: 12.5px; color: var(--text-3); }
+</style>
+</head>
+<body>
+<main>
+  <h1><span class="mark" aria-hidden="true"></span>Pair</h1>
+  <p class="sub"><kbd>Alt</kbd> <kbd>K</kbd> on a LeetCode or NeetCode problem opens Pair.</p>
+
+  <div class="status" id="status" role="status"><span class="dot"></span><p id="status-text">Checking the Mock Room…</p></div>
+
+  <h2>When Pair speaks up</h2>
+  <div class="choices" role="radiogroup" aria-label="When Pair speaks up">
+    <label class="choice"><input type="radio" name="proactive" value="quiet"><div><b>Only when I ask</b><span>Pair never speaks first.</span></div></label>
+    <label class="choice"><input type="radio" name="proactive" value="gentle"><div><b>Gently</b><span>Nudges after 4 idle minutes, 3 failed runs, or 10 min past the target time. Explains compile and runtime errors.</span></div></label>
+    <label class="choice"><input type="radio" name="proactive" value="eager"><div><b>Eagerly</b><span>Same, sooner: 2 idle minutes, 2 failed runs, or at the target time.</span></div></label>
+  </div>
+
+  <h2>Options</h2>
+  <label class="row"><div><b>Answer <code># @pair</code> comments</b><span><code># @pair</code> or <code>// @pair</code> plus a question. Asked when you finish the line.</span></div><input type="checkbox" id="inline"></label>
+  <label class="row"><div><b>Mock Room port</b><span>Default 8765.</span></div><input type="number" id="port" min="1024" max="65535"></label>
+
+  <h2>Keyboard</h2>
+  <div class="keys">
+    <div><span>Open Pair, focus its input, close</span><span><kbd>Alt</kbd><kbd>K</kbd></span></div>
+    <div><span>Next hint (works in the editor)</span><span><kbd>Alt</kbd><kbd>H</kbd></span></div>
+    <div><span>Explain the last run, or review once accepted</span><span><kbd>Alt</kbd><kbd>J</kbd></span></div>
+    <div><span>Commands: hint, explain, review, log, copy, clear, wide, settings</span><span><kbd>/</kbd></span></div>
+    <div><span>In the command menu: down, up, run, close</span><span><kbd>Ctrl</kbd><kbd>J</kbd> <kbd>K</kbd> <kbd>Y</kbd> <kbd>E</kbd></span></div>
+    <div><span>Previous questions</span><span><kbd>Ctrl</kbd><kbd>P</kbd> <kbd>N</kbd></span></div>
+    <div><span>Scroll the answer</span><span><kbd>Ctrl</kbd><kbd>D</kbd> <kbd>U</kbd></span></div>
+    <div><span>After Accepted: log Cold, Hint or Fail</span><span><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd></span></div>
+    <div><span>Close (also from the editor, in Vim normal mode)</span><span><kbd>Esc</kbd> or <kbd>Ctrl</kbd><kbd>[</kbd></span></div>
+  </div>
+  <p class="keys-note">With the panel open, typing outside the editor goes to its input. Alt+K is a Chrome shortcut: <button class="link" id="shortcuts" type="button">Change it</button></p>
+
+  <p class="fine">Runs on LeetCode and NeetCode problem pages only, never in contests or assessments. Uses your Claude subscription.</p>
+</main>
+<script src="options.js"></script>
+</body>
+</html>

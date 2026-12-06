@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#060609">
+<title>Voice Lab – Mock Room</title>
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="/style.css">
+<script>window.ROOM_TOKEN = "__ROOM_TOKEN__";</script>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<div class="ambient" aria-hidden="true"></div>
+
+<header class="nav">
+  <a class="nav-brand" href="/"><span class="nav-mark" aria-hidden="true"></span>Mock Room</a>
+  <nav class="nav-links" aria-label="Sections">
+    <a href="/#/today">Today</a>
+    <a href="/#/reps">Reps</a>
+    <a href="/#/you">You</a>
+    <a href="/#/protocol">Protocol</a>
+    <a href="/#/problems">Practice</a>
+    <a href="/#/">Mock rounds</a>
+    <a href="/#/history">History</a>
+    <a href="/bakeoff.html" aria-current="page">Voice Lab</a>
+  </nav>
+  <a class="nav-search" href="/#/palette"><span data-icon="search"></span>Jump to<span class="keys" data-keys="ctrl K"></span></a>
+</header>
+
+<main class="view lab">
+  <section class="lab-hero">
+    <div>
+      <p class="eyebrow">Voice Lab</p>
+      <h1 class="display small">Which engine hears you best?</h1>
+      <p class="hero-sub">Read the script aloud at interview pace, about 2 minutes. Every engine hears the same audio and
+        is scored on <em>your</em> voice.</p>
+    </div>
+    <canvas id="lab-orb" class="lab-orb" aria-hidden="true"></canvas>
+  </section>
+
+  <div id="recorder" class="recorder" data-state="idle">
+    <span class="rec-dot" aria-hidden="true"></span>
+    <p id="status" class="recorder-status" role="status"><span id="status-text">Engines: <span id="engines"></span></span></p>
+    <span class="bars" id="meter" aria-hidden="true"></span>
+    <button id="done" class="pill pill-white" hidden>Done reading</button>
+    <button id="go" class="cta"><span class="cta-label">Start reading</span><span class="cta-icon" data-icon="mic"></span></button>
+  </div>
+
+  <ol id="script" class="script"></ol>
+
+  <section id="results" class="lab-results" hidden>
+    <header class="section-head"><p class="eyebrow">Results</p><h2 id="results-title">Word errors by engine</h2></header>
+    <div class="shell"><div class="core">
+      <table class="results-table">
+        <thead><tr><th>Engine</th><th>Word errors</th><th>Terms heard</th><th>Missed terms</th><th></th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div></div>
+    <p class="field-note lab-note">"Without hints" is the same engine without the interview vocabulary.</p>
+    <details class="transcripts"><summary>What each engine heard</summary><div id="transcripts"></div></details>
+  </section>
+</main>
+<script src="/ui.js"></script>
+<script src="/orb.js"></script>
+<script src="/audio.js"></script>
+<script src="/bakeoff.js"></script>
+</body>
+</html>

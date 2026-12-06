@@ -1,0 +1,67 @@
+id	area	title	hours	priority	loops	needs	status	updated	note	category
+dsa-protocol	dsa	The interview protocol, out loud	1	1			todo			
+dsa-practical	dsa	Easy practical questions: strings, formatting, records	0.75	1			todo			
+dsa-sim	dsa	Simulation: walk a grid, draw the picture, then print it	0.75	1			todo			
+dsa-python	dsa	Python fluency for interviews	2	1			todo			
+dsa-arrays	dsa	Arrays and hashing: trading space for time	1	1			todo			Arrays & Hashing
+dsa-twoptr	dsa	Two pointers and sliding window	1	1			todo			Two Pointers|Sliding Window
+dsa-stack	dsa	Stacks and monotonic stacks	1	1			todo			Stack
+dsa-binsearch	dsa	Binary search as "find the first true"	1	1			todo			Binary Search
+dsa-linkedlist	dsa	Linked lists: pointers, sentinels, fast and slow	0.75	1			todo			Linked List
+dsa-trees	dsa	Trees: recursion as a contract	1.5	1			todo			Trees
+dsa-heap	dsa	Heaps and top-k	0.75	1			todo			Heap / Priority Queue
+dsa-backtrack	dsa	Backtracking: walking a search tree	1.5	1			todo			Backtracking
+dsa-graphs	dsa	Graphs: BFS, DFS, topological sort, union-find	2	1			todo			Graphs
+dsa-intervals	dsa	Intervals: sort, then sweep	0.75	1			todo			Intervals
+dsa-dp1	dsa	Dynamic programming, 1-D, with SRTBOT	2	1			todo			1-D Dynamic Programming
+dsa-tries	dsa	Tries	0.5	2			todo			Tries
+dsa-dp2	dsa	Dynamic programming, 2-D	1.5	1		dsa-dp1	todo			2-D Dynamic Programming
+dsa-greedy	dsa	Greedy and exchange arguments	1	2			todo			Greedy
+dsa-shortest	dsa	Shortest paths: Dijkstra and Bellman-Ford	1	2		dsa-graphs	todo			Advanced Graphs
+dsa-bits	dsa	Bit manipulation and math	0.75	3			todo			Bit Manipulation|Math & Geometry
+dsa-sorting	dsa	Sorting and selection: merge sort, quicksort, quickselect	1	2			todo			
+beh-intro	behavioral	"Tell me about yourself" in 60 to 90 seconds	1	1			todo			
+beh-ai	behavioral	How you use AI at work, including how you check it	1	1			todo			
+beh-signals	behavioral	What behavioral interviewers actually score	1	1			todo			
+beh-inventory	behavioral	Your story inventory: every signal covered	2	1		beh-signals	todo			
+beh-stories	behavioral	Eight core stories in STAR plus reflection	4	1		beh-inventory	todo			
+beh-why	behavioral	Why this company, why a startup, and your questions for them	1	1			todo			
+beh-delivery	behavioral	Out loud under follow-ups	3	1		beh-stories	todo			
+beh-company	behavioral	Mapping stories to each company's rubric	1.5	2		beh-stories	todo			
+beh-offers	behavioral	Handling an offer: deadlines, extensions, negotiation	1	1			todo			
+db-model	data	Relational modeling from access patterns	2.5	1			todo			
+db-index	data	Indexes: why B+trees, which columns, when they hurt	2	1		db-model	todo			
+db-txn	data	Transactions and isolation: what goes wrong concurrently	2	1		db-model	todo			
+db-saas	data	Multi-tenant SaaS schemas: tenancy, audit, soft delete, history	1	1		db-model	todo			
+db-sql	data	SQL you write live: joins, grouping, window functions	1	2			todo			
+fe-model	frontend	React's mental model: UI as a function of state	1.5	1			todo			
+fe-scaffold	frontend	Spin up a React app in three minutes	0.5	1			todo			
+fe-js	frontend	JavaScript underneath: event loop, closures, promises	1.5	1			todo			
+fe-async	frontend	Fetching data that survives reality: loading, errors, races	2	1		fe-model	todo			
+fe-forms	frontend	Forms: controlled inputs, validation, conditional fields	2	1		fe-model	todo			
+fe-lists	frontend	Lists and tables: filter, sort, paginate	1	1		fe-model	todo			
+fe-a11y	frontend	The accessibility interviewers check	1	2			todo			
+fe-timed	frontend	Three timed React rounds	2.5	1		fe-async,fe-forms	todo			
+res-bullets	resume	Every résumé bullet, three levels deep	2	1			todo			
+res-work	resume	Your main work project, on a whiteboard	2	1			todo			
+res-raft	resume	A side project to a milestone you can defend	6	3			todo			
+prac-takehome	practical	Take-homes graders pass	1	1			todo			
+prac-oa	practical	Online assessments: CodeSignal, HackerRank, Coderbyte	0.75	1			todo			
+prac-ai	practical	AI-assisted coding rounds	2	2			todo			
+prac-bugsquash	practical	Debugging an unfamiliar codebase	2	3			todo			
+prac-integration	practical	API integration rounds	2	3			todo			
+sd-framework	system-design	The delivery framework	1	1			todo			
+sd-network	system-design	Networking and API design for design rounds	1.5	1		sd-framework	todo			
+sd-scale	system-design	The scaling toolbox: cache, queue, shard, replicate	3	1		sd-network	todo			
+sd-tech	system-design	One of each: Postgres, Redis, Kafka, a load balancer	1.5	2		sd-scale	todo			
+sd-core3	system-design	First three problems: Bitly, rate limiter, Ticketmaster	4.5	1		sd-scale	todo			
+sd-next3	system-design	Next three: Dropbox, WhatsApp, news feed	4.5	2		sd-core3	todo			
+lld-principles	lld	Design principles and the four patterns that come up	1.5	1			todo			
+lld-ica	lld	CodeSignal-style progressive builds	4	1		lld-principles	todo			
+lld-classics	lld	LRU cache, rate limiter, parking lot from a blank file	3	1		lld-principles	todo			
+lld-concurrency	lld	Thread-safe designs	1.5	1		fun-concurrency	todo			
+fun-concurrency	fundamentals	Concurrency: threads, races, locks, condition variables, deadlock	5	1			todo			
+fun-url	fundamentals	What happens when you type a URL	3	1			todo			
+fun-http	fundamentals	HTTP semantics: methods, status codes, idempotency, caching, CORS	1.5	1			todo			
+fun-runtime	fundamentals	Memory and runtimes: stack, heap, GC, the GIL, goroutines	1.5	2			todo			
+fun-vm	fundamentals	Virtual memory and paging	2	3			todo			

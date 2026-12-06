@@ -1,0 +1,276 @@
+slug	pattern	builds_on	twist	category	premium
+move-zeroes	read-write	remove-element	Write every nonzero forward, then fill the rest with zeros (or swap as you go).		
+squares-of-a-sorted-array	two-pointers	merge-sorted-array	The largest square is at one of the two ends; fill the output from the back.		
+3sum-closest	two-pointers	3sum	3Sum where you track the closest sum instead of collecting exact matches.		
+remove-duplicates-from-sorted-array-ii	read-write	remove-duplicates-from-sorted-array	Keep a value if it differs from the one two places back in the written part.		
+backspace-string-compare	two-pointers	valid-palindrome	Walk both strings from the end, skipping characters that a "#" deletes; O(1) space.		
+is-subsequence	two-pointers		One pointer per string; advance the one on t every step and the one on s on a match.		
+reverse-vowels-of-a-string	two-pointers	valid-palindrome	Valid Palindrome's skipping loop, swapping vowels instead of comparing.		
+reverse-words-in-a-string	simulation		Split on whitespace, reverse, join; in place it's reverse the whole string, then each word.		
+string-compression	read-write	remove-duplicates-from-sorted-array	Read a run, write the character and its count's digits at the write index.		
+max-number-of-k-sum-pairs	hashmap	two-sum	Two Sum where each match uses both numbers up: a Counter, or sort plus two pointers.		
+increasing-triplet-subsequence	greedy	longest-increasing-subsequence	Keep the smallest first and second values seen; any number above both completes it.		
+can-place-flowers	greedy		Plant greedily wherever both neighbors are empty; planting early never hurts.		
+next-permutation	two-pointers		From the right, find the first drop, swap it with the rightmost element larger than it, then reverse the suffix.		
+sort-characters-by-frequency	counting	top-k-frequent-elements	Count, then sort (or bucket) the characters by count and repeat each.		
+first-unique-character-in-a-string	counting		One pass to count, a second pass for the first character with count 1.		
+ransom-note	counting	valid-anagram	The magazine's Counter must cover the note's Counter.		
+isomorphic-strings	hashmap		Two dicts (s to t and t to s) so the mapping is one-to-one both ways.		
+word-pattern	hashmap	isomorphic-strings	Isomorphic Strings between letters and words.		
+longest-palindrome	counting		Use every pair of each letter, plus one odd letter in the middle if there is one.		
+contiguous-array	prefix-sum	subarray-sum-equals-k	Count 0 as -1; then it's the longest subarray with sum 0: store each prefix's first index.		
+subarray-sums-divisible-by-k	prefix-sum	subarray-sum-equals-k	Subarray Sum Equals K with prefix % k as the key: equal remainders bracket a divisible subarray.		
+continuous-subarray-sum	prefix-sum	subarray-sums-divisible-by-k	Remainders again, but you need the first index of each remainder to check the length is at least 2.		
+binary-subarrays-with-sum	prefix-sum	subarray-sum-equals-k	Subarray Sum Equals K on 0s and 1s (or atMost(goal) - atMost(goal - 1) with a window).		
+count-number-of-nice-subarrays	prefix-sum	binary-subarrays-with-sum	Map odd to 1 and even to 0: it's Binary Subarrays With Sum.		
+find-pivot-index	prefix-sum		Left sum equals total - left sum - nums[i].		
+range-sum-query-immutable	prefix-sum		Precompute prefix sums; a range is prefix[r + 1] - prefix[l].		
+path-sum-iii	prefix-sum	subarray-sum-equals-k	Subarray Sum Equals K on every root-to-node path: a dict of prefix sums, undone on the way back up.	Trees	
+maximum-average-subarray-i	fixed-window		A window of exactly k: add the new number, drop the old one.		
+maximum-number-of-vowels-in-a-substring-of-given-length	fixed-window	maximum-average-subarray-i	A fixed window counting vowels.		
+max-consecutive-ones-iii	sliding-window	longest-repeating-character-replacement	The longest window with at most k zeros in it.		
+longest-subarray-of-1s-after-deleting-one-element	sliding-window	max-consecutive-ones-iii	Max Consecutive Ones III with k = 1, minus the one deleted element.		
+fruit-into-baskets	sliding-window	longest-substring-without-repeating-characters	The longest window with at most two distinct values.		
+find-all-anagrams-in-a-string	fixed-window	permutation-in-string	Permutation in String, recording every start index instead of stopping at the first.		
+subarray-product-less-than-k	sliding-window	minimum-size-subarray-sum	Each right edge adds right - left + 1 new subarrays once the product is back under k.		
+maximum-points-you-can-obtain-from-cards	fixed-window		Taking k cards from the ends leaves a window of n - k in the middle: minimize that window's sum.		
+frequency-of-the-most-frequent-element	sliding-window	minimum-size-subarray-sum	Sort; a window is valid while nums[r] * width - window sum <= k.		
+longest-continuous-subarray-with-absolute-diff-less-than-or-equal-to-limit	monotonic-deque	sliding-window-maximum	A variable window that needs its max and min: two monotonic deques.		
+subarrays-with-k-different-integers	sliding-window	fruit-into-baskets	Exactly k = atMost(k) - atMost(k - 1); each atMost is a normal window count.		
+number-of-substrings-containing-all-three-characters	sliding-window	minimum-window-substring	Once the window holds all three, every extension to the right also does: add n - r.		
+minimum-operations-to-reduce-x-to-zero	sliding-window	maximum-points-you-can-obtain-from-cards	Removing from both ends leaves a middle window summing to total - x: find the longest one.		
+shortest-subarray-with-sum-at-least-k	monotonic-deque	minimum-size-subarray-sum	Negatives break the window, so use prefix sums and a deque of increasing prefixes.		
+sliding-window-median	two-heaps	find-median-from-data-stream	Find Median from Data Stream where values also leave: lazy deletion from the heaps.		
+substring-with-concatenation-of-all-words	fixed-window	find-all-anagrams-in-a-string	Find All Anagrams where the letters are fixed-length words: run one window per offset modulo word length.		
+minimum-window-subsequence	dp-strings	minimum-window-substring	Order matters now: for each start, match t forward, then walk back to tighten the window.		1
+longest-substring-with-at-most-k-distinct-characters	sliding-window	fruit-into-baskets	Fruit Into Baskets with k instead of 2.		1
+remove-k-digits	monotonic-stack	daily-temperatures	Keep an increasing stack of digits: pop a larger digit while removals remain.		
+remove-duplicate-letters	monotonic-stack	remove-k-digits	Remove K Digits with a rule: only pop a letter if it appears again later, and never add one twice.		
+next-greater-element-i	monotonic-stack	daily-temperatures	Daily Temperatures over nums2 into a dict, then look up each nums1 value.		
+next-greater-element-ii	monotonic-stack	next-greater-element-i	Circular: walk the array twice (index i % n) with the same stack.		
+sum-of-subarray-minimums	monotonic-stack	largest-rectangle-in-histogram	Each element is the minimum of (left span) * (right span) subarrays; the stack finds both spans, strict on one side and non-strict on the other so ties aren't counted twice.		
+sum-of-subarray-ranges	monotonic-stack	sum-of-subarray-minimums	Sum of subarray maximums minus sum of subarray minimums.		
+maximal-rectangle	monotonic-stack	largest-rectangle-in-histogram	Each row turns the matrix into a histogram of heights; run Largest Rectangle on every row.		
+132-pattern	monotonic-stack	daily-temperatures	Walk from the right with a decreasing stack; what you pop becomes the best "2", and you need a smaller "1".		
+buildings-with-an-ocean-view	monotonic-stack		From the right, keep the tallest so far; a building sees the ocean if it's taller.		1
+final-prices-with-a-special-discount-in-a-shop	monotonic-stack	next-greater-element-i	Next smaller-or-equal element, subtracted from each price.		
+remove-all-adjacent-duplicates-in-string	stack	valid-parentheses	Push each character; if it equals the top, pop instead.		
+remove-all-adjacent-duplicates-in-string-ii	stack	remove-all-adjacent-duplicates-in-string	The stack holds (character, run count); pop when a run reaches k.		
+minimum-remove-to-make-valid-parentheses	stack	valid-parentheses	Stack the indices of unmatched "(", note unmatched ")", and drop both sets.		
+minimum-add-to-make-parentheses-valid	stack	valid-parentheses	Count open brackets; a ")" with nothing open needs one added. What's left open at the end needs closing.		
+removing-stars-from-a-string	stack		Each "*" pops the top.		
+exclusive-time-of-functions	stack		A stack of running function ids; on each log, credit the elapsed time to whatever is on top.		
+flatten-nested-list-iterator	stack		Keep a stack of iterators (or of reversed lists) and expand lists lazily in hasNext.		
+basic-calculator-ii	expression	evaluate-reverse-polish-notation	Apply * and / immediately against the stack top, push + and - as signed numbers, sum at the end.		
+basic-calculator	expression	basic-calculator-ii	Only + - and parentheses: keep a running result and sign, push both at "(" and pop at ")".		
+longest-valid-parentheses	stack	valid-parentheses	A stack of indices with a base marker; on a match, the length is i minus the new top.		
+find-first-and-last-position-of-element-in-sorted-array	binary-search	search-insert-position	Two boundary searches: the first index >= target and the first index > target.		
+find-peak-element	binary-search	binary-search	If nums[mid] < nums[mid + 1], a peak lies to the right; there's no sorted array here, just a slope.		
+peak-index-in-a-mountain-array	binary-search	find-peak-element	Find Peak Element with a guaranteed single peak.		
+first-bad-version	binary-search	search-insert-position	The first index where the condition flips: boundary binary search.		
+single-element-in-a-sorted-array	binary-search	binary-search	Before the single element, pairs start at even indices; after it, at odd ones. Search that switch.		
+search-a-2d-matrix-ii	two-pointers	search-a-2d-matrix	Start at the top-right corner: too big means move left, too small means move down.		
+kth-smallest-element-in-a-sorted-matrix	search-answer	search-a-2d-matrix-ii	Binary search the value, counting entries <= it with the staircase walk (or a k-way merge heap).		
+minimum-number-of-days-to-make-m-bouquets	search-answer	koko-eating-bananas	Search the day; on a given day, count runs of k bloomed flowers greedily.		
+find-the-smallest-divisor-given-a-threshold	search-answer	koko-eating-bananas	Koko Eating Bananas with the divisor as the speed.		
+magnetic-force-between-two-balls	search-answer	capacity-to-ship-packages-within-d-days	Search the minimum gap; greedily place each ball at the first position at least that far away.		
+successful-pairs-of-spells-and-potions	binary-search	search-insert-position	Sort potions; for each spell, find the first potion strong enough.		
+kth-missing-positive-number	binary-search	search-insert-position	arr[i] - (i + 1) numbers are missing before index i; search where that reaches k.		
+snapshot-array	binary-search	time-based-key-value-store	Time Based Key-Value Store per index: each index keeps (snap_id, value) pairs, searched on get.		
+random-pick-with-weight	binary-search	search-insert-position	Prefix sums of the weights, then binary search a random number into them.		
+h-index	counting		Sort descending and find the last i with citations[i] >= i + 1, or bucket the counts.		
+insert-delete-getrandom-o1	design		A list for random access plus a dict of value to index; delete by swapping with the last element.		
+logger-rate-limiter	design		A dict of message to its last printed time.		1
+design-hit-counter	design	logger-rate-limiter	A deque of timestamps; drop the ones older than 300 seconds before counting.		1
+design-underground-system	design		Two dicts: one for passengers checked in, one for (start, end) totals and counts.		
+design-browser-history	design		A list and a current index; visiting cuts off the forward history.		
+design-authentication-manager	design		A dict of token to expiry time; expired tokens are treated as absent.		
+design-memory-allocator	design		An array of owner ids: allocate finds the first run of free cells long enough, free clears an id.		
+simple-bank-system	design		Validate account numbers and balances before every change; it's careful, practical coding.		
+design-file-system	trie	implement-trie-prefix-tree	A trie (or a dict) keyed by path parts; creating requires the parent to exist.		1
+design-in-memory-file-system	trie	design-file-system	A trie of path parts whose nodes are directories or files with content.		1
+time-needed-to-inform-all-employees	tree-dfs	maximum-depth-of-binary-tree	The manager array is a tree: the answer is the most expensive root-to-leaf path.		
+stock-price-fluctuation	design	kth-largest-element-in-a-stream	A dict of time to price, plus a max-heap and a min-heap cleaned lazily of stale entries.		
+all-oone-data-structure	design	lfu-cache	Like LFU: a doubly linked list of count buckets, each holding its keys, so max and min are at the ends.		
+max-stack	design	min-stack	popMax needs a sorted structure: a doubly linked list plus a heap with lazy deletes.		1
+design-tic-tac-toe	design		Counters per row, column and both diagonals (+1 for one player, -1 for the other); a win is when one reaches n.		1
+moving-average-from-data-stream	fixed-window		A deque of the last size values with a running sum.		1
+first-unique-number	design	first-unique-character-in-a-string	A Counter plus a queue of candidates; pop from the front while it's no longer unique.		1
+encode-and-decode-tinyurl	design		A dict from a counter (or a random code) to the long URL, and back.		
+lowest-common-ancestor-of-a-binary-tree	tree-dfs	lowest-common-ancestor-of-a-binary-search-tree	Return the node if it's p or q; if both sides return something, this node is the answer.		
+lowest-common-ancestor-of-a-binary-tree-iii	fast-slow	intersection-of-two-linked-lists	With parent pointers it's Intersection of Two Linked Lists: walk up both, swapping starts at the root.	Trees	1
+binary-tree-zigzag-level-order-traversal	tree-bfs	binary-tree-level-order-traversal	Level order, reversing every other level.		
+average-of-levels-in-binary-tree	tree-bfs	binary-tree-level-order-traversal	Level order with a sum per level.		
+maximum-level-sum-of-a-binary-tree	tree-bfs	binary-tree-level-order-traversal	Level order, keeping the level with the largest sum.		
+maximum-width-of-binary-tree	tree-bfs	binary-tree-level-order-traversal	Number the nodes like a heap (left 2i, right 2i + 1); width is last minus first plus one on each level.		
+minimum-depth-of-binary-tree	tree-bfs	maximum-depth-of-binary-tree	BFS stops at the first leaf; DFS must not count a missing child as depth 0.		
+binary-tree-vertical-order-traversal	tree-bfs	binary-tree-level-order-traversal	BFS carrying a column number; group by column, in BFS order within each.		1
+vertical-order-traversal-of-a-binary-tree	tree-bfs	binary-tree-vertical-order-traversal	Vertical Order where ties are broken by row, then by value: collect (col, row, val) and sort.		
+populating-next-right-pointers-in-each-node-ii	tree-bfs	binary-tree-level-order-traversal	Use the level you've already linked as a linked list to wire up the next one, in O(1) space.		
+symmetric-tree	tree-dfs	same-tree	Same Tree between the left subtree and the mirrored right subtree.		
+path-sum	tree-state		Subtract each node's value going down; a leaf must leave exactly 0.		
+path-sum-ii	backtracking	path-sum	Path Sum that records the path: append going down, pop coming back up.	Trees	
+sum-root-to-leaf-numbers	tree-state	path-sum	Pass the number built so far (times 10 plus the digit) down to each leaf.		
+binary-tree-paths	backtracking	path-sum-ii	Path Sum II without the sum: every root-to-leaf path as a string.	Trees	
+merge-two-binary-trees	tree-dfs	same-tree	Recurse on both trees at once; when one side is missing, reuse the other subtree.		
+leaf-similar-trees	tree-dfs		Collect each tree's leaves left to right and compare.		
+longest-zigzag-path-in-a-binary-tree	tree-state		Pass down the direction you came from and the length so far; switching direction extends the path.		
+convert-sorted-array-to-binary-search-tree	tree-build		The middle element is the root; recurse on each half.		
+construct-binary-tree-from-inorder-and-postorder-traversal	tree-build	construct-binary-tree-from-preorder-and-inorder-traversal	The root is postorder's last element; build the right subtree before the left.		
+maximum-binary-tree	tree-build	construct-binary-tree-from-preorder-and-inorder-traversal	The maximum is the root; recurse on each side (a monotonic stack does it in O(n)).		
+flatten-binary-tree-to-linked-list	tree-dfs		Reverse preorder (right, left, node) with a prev pointer, or splice each left subtree in.		
+count-complete-tree-nodes	binary-search	maximum-depth-of-binary-tree	If the leftmost and rightmost depths match, the subtree is perfect: 2^h - 1 nodes; otherwise recurse.	Trees	
+binary-search-tree-iterator	bst	binary-tree-inorder-traversal	The iterative in-order traversal paused between calls: a stack of the left spine.		
+minimum-absolute-difference-in-bst	bst	kth-smallest-element-in-a-bst	In-order is sorted, so compare each value with the previous one.		
+search-in-a-binary-search-tree	bst		Go left or right by comparison.		
+inorder-successor-in-bst	bst	search-in-a-binary-search-tree	Walk from the root; every time you go left, the current node is the best successor so far.		1
+closest-binary-search-tree-value	bst	search-in-a-binary-search-tree	Walk down by comparison, keeping the closest value seen.		1
+range-sum-of-bst	bst		Skip a whole subtree when its values are all outside the range.		
+all-nodes-distance-k-in-binary-tree	tree-graph	binary-tree-level-order-traversal	Record parents, then BFS k steps from the target in three directions.		
+amount-of-time-for-binary-tree-to-be-infected	tree-graph	all-nodes-distance-k-in-binary-tree	All Nodes Distance K, where the answer is how many levels the BFS takes.		
+step-by-step-directions-from-a-binary-tree-node-to-another	tree-dfs	lowest-common-ancestor-of-a-binary-tree	Find both root-to-node paths, drop their common prefix: up moves for one, the rest of the other.		
+binary-tree-cameras	tree-dp	house-robber-iii	Each node returns a state (covered without a camera, has one, not covered); a parent of an uncovered child needs a camera, and so does the root if it's left uncovered.		
+odd-even-linked-list	linked-list		Two chains, odds and evens, then attach the evens after the last odd.		
+swap-nodes-in-pairs	linked-list	reverse-linked-list	A dummy head; rewire each pair (prev -> second -> first -> rest).		
+rotate-list	linked-list		Join the list into a ring, then cut it n - k % n nodes from the head.		
+sort-list	divide-conquer	merge-two-sorted-lists	Merge sort on a list: split at the middle (fast and slow), sort both halves, merge.	Linked List	
+partition-list	linked-list	odd-even-linked-list	Two dummy chains, less than x and the rest, joined at the end.		
+remove-duplicates-from-sorted-list-ii	linked-list	remove-duplicates-from-sorted-array	A dummy head; when a value repeats, skip every node with that value.		
+remove-linked-list-elements	linked-list		A dummy head so removing the first node isn't a special case.		
+middle-of-the-linked-list	fast-slow	linked-list-cycle	When fast reaches the end, slow is in the middle.		
+linked-list-cycle-ii	fast-slow	linked-list-cycle	After the meeting point, restart one pointer at the head; they meet again at the cycle's start.		
+palindrome-linked-list	fast-slow	reorder-list	Find the middle, reverse the second half, compare the two halves.		
+intersection-of-two-linked-lists	fast-slow		Two pointers that switch to the other list's head when they finish; they meet at the intersection.		
+delete-the-middle-node-of-a-linked-list	fast-slow	middle-of-the-linked-list	Start fast two nodes ahead (head.next.next) so the usual loop stops slow just before the middle; a one-node list returns None.		
+maximum-twin-sum-of-a-linked-list	fast-slow	palindrome-linked-list	Find the middle, reverse the second half, then add the pairs.		
+flatten-a-multilevel-doubly-linked-list	linked-list		DFS: splice each child list in between a node and its next, iteratively with a stack.		
+top-k-frequent-words	top-k	top-k-frequent-elements	Top K Frequent Elements with ties broken alphabetically: a heap of (-count, word).		
+find-k-pairs-with-smallest-sums	k-way-merge	merge-k-sorted-lists	Each nums1[i] starts a sorted row of sums; merge the rows with a heap, popping k times.		
+smallest-range-covering-elements-from-k-lists	k-way-merge	merge-k-sorted-lists	Merge K Lists tracking the current max; the range is [heap min, max], and you advance the min.		
+ugly-number-ii	k-way-merge	merge-k-sorted-lists	Merging three sorted streams (2x, 3x, 5x the list so far) with three pointers, skipping duplicates.		
+maximum-number-of-events-that-can-be-attended	heap-schedule	meeting-rooms-ii	Each day, add events starting today to a heap of end days, drop the ones that already ended, then attend the one ending soonest.		
+furthest-building-you-can-reach	heap-schedule	kth-largest-element-in-a-stream	Use ladders for the largest climbs: a min-heap of ladder climbs, and bricks cover whatever gets pushed out.		
+minimum-cost-to-hire-k-workers	heap-schedule	k-closest-points-to-origin	Sort by wage / quality ratio; keep the k smallest qualities in a max-heap as the ratio rises.		
+maximum-subsequence-score	heap-schedule	minimum-cost-to-hire-k-workers	Sort pairs by nums2 descending; keep the k largest nums1 values in a min-heap with a running sum, and score sum * the current nums2 at each step.		
+total-cost-to-hire-k-workers	top-k		Two min-heaps, one for each end's candidates, refilled from the middle.		
+smallest-number-in-infinite-set	design		A pointer to the smallest never-taken number, plus a heap (and set) of numbers added back.		
+interval-list-intersections	intervals	merge-intervals	Two pointers over two sorted lists; the overlap is [max start, min end], and the one ending first moves on.		
+minimum-number-of-arrows-to-burst-balloons	intervals	non-overlapping-intervals	Sort by end; shoot at the end of the first balloon and skip everything that arrow pops.		
+summary-ranges	intervals		Extend a run while the next number is one more, then write "a->b" or "a".		
+employee-free-time	intervals	merge-intervals	Merge everyone's intervals; the gaps between merged intervals are the free time.		1
+my-calendar-i	intervals	meeting-rooms	A sorted list of bookings; a new one fits if it ends before the next and starts after the previous.		
+meeting-scheduler	intervals	interval-list-intersections	Interval List Intersections, stopping at the first overlap of at least the duration.		1
+maximum-profit-in-job-scheduling	dp-1d	non-overlapping-intervals	Sort by start; dp[i] = max(skip job i, its profit + dp[next job starting after it ends]) with binary search.	Intervals	
+brightest-position-on-street	sweep-line	car-pooling	Each lamp lights an interval: +1 and -1 events, sorted, and track the maximum.		1
+largest-number	greedy		Sort with the comparator a + b > b + a; strip leading zeros.		
+two-city-scheduling	greedy		Sort by cost to A minus cost to B; send the first half to A.		
+queue-reconstruction-by-height	greedy		Sort tall to short (k ascending); insert each person at index k.		
+minimum-number-of-taps-to-open-to-water-a-garden	greedy	jump-game-ii	Turn each tap into a jump range, then it's Jump Game II.		
+bag-of-tokens	greedy	boats-to-save-people	Sort; buy score with the cheapest token, sell for power with the most expensive one.		
+maximum-swap	greedy		Record each digit's last position; at the first digit that has a larger digit later, swap it with the largest such digit's last occurrence.		
+break-a-palindrome	greedy		Change the first non-"a" in the first half to "a"; if there isn't one, make the last character "b".		
+split-a-string-in-balanced-strings	greedy		Count L as +1 and R as -1; each return to zero is one more balanced piece.		
+best-time-to-buy-and-sell-stock-iii	dp-state	best-time-to-buy-and-sell-stock-with-cooldown	Four states (first buy, first sell, second buy, second sell), each updated from the one before.		
+best-time-to-buy-and-sell-stock-iv	dp-state	best-time-to-buy-and-sell-stock-iii	Stock III with k transactions: arrays of buy and sell states.		
+best-time-to-buy-and-sell-stock-with-transaction-fee	dp-state	best-time-to-buy-and-sell-stock-with-cooldown	Two states, holding or not, and the fee is paid on each sale.		
+paint-house	dp-state	house-robber	dp[i][color] = cost + min of the other two colors at i - 1.		1
+delete-and-earn	dp-1d	house-robber	Count each value's total; taking x bans x - 1 and x + 1, which is House Robber over the values.		
+domino-and-tromino-tiling	dp-1d	climbing-stairs	A recurrence with an extra state for a half-filled column: dp[n] = 2 dp[n - 1] + dp[n - 3].		
+pascals-triangle	dp-1d		Each row is 1, the sums of adjacent pairs of the previous row, then 1.		
+fibonacci-number	dp-1d	climbing-stairs	Two variables rolling forward.		
+triangle	dp-grid	minimum-path-sum	Bottom-up: each cell adds the smaller of the two cells below it.		
+minimum-falling-path-sum	dp-grid	triangle	Triangle on a square: each cell takes the best of the three cells above it.		
+maximal-square	dp-grid	unique-paths	dp[r][c] = 1 + min(up, left, up-left) when the cell is 1: the side of the largest square ending there.		
+count-square-submatrices-with-all-ones	dp-grid	maximal-square	Maximal Square, summing every dp value (a square of side s holds s squares ending there).		
+minimum-cost-for-tickets	dp-1d	coin-change	dp over days: the cost of a 1, 7 or 30 day pass plus the dp value for the first day it doesn't cover.		
+longest-string-chain	dp-lis	longest-increasing-subsequence	Sort by length; dp[word] = 1 + max dp over the words made by deleting one letter.		
+russian-doll-envelopes	dp-lis	longest-increasing-subsequence	Sort by width ascending and height descending, then LIS on the heights in O(n log n).		
+number-of-longest-increasing-subsequence	dp-lis	longest-increasing-subsequence	LIS that also carries, for each i, how many subsequences reach that length.		
+longest-palindromic-subsequence	palindrome	longest-common-subsequence	LCS of the string and its reverse, or dp[i][j] over (i, j) directly.	2-D Dynamic Programming	
+partition-array-for-maximum-sum	dp-1d		dp[i] tries every last block length up to k: its max times its length, plus dp before it.		
+frog-jump	dp-1d		A dict of stone to the set of jump sizes that can land there; push k - 1, k, k + 1 forward.		
+ones-and-zeroes	dp-knapsack	partition-equal-subset-sum	Knapsack with two capacities (zeros and ones): iterate both downward.		
+wildcard-matching	dp-strings	regular-expression-matching	Simpler than regex: "*" either matches nothing (move the pattern) or one more character (move the string).		
+longest-arithmetic-subsequence	dp-lis	longest-increasing-subsequence	dp[i] is a dict of difference to the length of the sequence ending at i.		
+maximum-length-of-repeated-subarray	dp-strings	longest-common-subsequence	LCS where a mismatch resets the run to 0 (substring, not subsequence).		
+uncrossed-lines	dp-strings	longest-common-subsequence	It's exactly Longest Common Subsequence.		
+shortest-common-supersequence	dp-strings	longest-common-subsequence	Build the LCS table, then walk it back, emitting the shared characters once.		
+palindrome-partitioning-ii	palindrome	palindrome-partitioning	dp[i] = the fewest cuts for s[:i]; precompute which substrings are palindromes.		
+predict-the-winner	dp-interval	stone-game	dp[l][r] = the best score difference the player to move can get on nums[l..r].		
+minimum-difficulty-of-a-job-schedule	dp-interval	partition-array-for-maximum-sum	dp[d][i]: split the jobs from i on into d days; each day's cost is its maximum job.	2-D Dynamic Programming	
+count-primes	math		Sieve of Eratosthenes, crossing out multiples from p * p.		
+palindrome-number	math		Reverse half of the digits and compare with the other half.		
+integer-to-roman	math		Greedy over the values, including the subtractive pairs (900, 400, 90, 40, 9, 4).		
+string-to-integer-atoi	simulation		Whitespace, sign, digits, then clamp to 32 bits: name every edge case first.		
+zigzag-conversion	simulation		Walk the rows down and up, appending each character to its row.		
+text-justification	simulation		Pack words greedily per line, spread the spaces with the extras on the left; the last line is left-aligned.		
+integer-to-english-words	simulation		Groups of three digits with Thousand, Million, Billion; a helper for 0 to 999.		
+add-strings	math	add-binary	Add Binary in base 10.		
+validate-ip-address	simulation		Split, then check each part against IPv4's or IPv6's rules exactly.		
+restore-ip-addresses	backtracking		Four parts, each 1 to 3 digits, no leading zeros, at most 255.		
+fizz-buzz	simulation		Check 15 first (or build the string from 3 and 5).		
+max-points-on-a-line	hashmap	two-sum	For each point, count the other points by slope (dy, dx) divided by their gcd, with the sign fixed (e.g. dx made positive) so equal slopes share a key.	Math & Geometry	
+angle-between-hands-of-a-clock	math		Each hand's angle from 12 o'clock; take min(diff, 360 - diff).		
+factorial-trailing-zeroes	math		Count the factors of 5: n // 5 + n // 25 + ...		
+single-number-ii	bits	single-number	Count each bit position modulo 3 (or the ones and twos bit trick).		
+spiral-matrix-ii	matrix	spiral-matrix	Spiral Matrix writing 1 to n^2 instead of reading.		
+diagonal-traverse	matrix		All cells on a diagonal share r + c; alternate the direction on each one.		
+game-of-life	matrix		Update in place with extra states (alive to dead, dead to alive) so neighbors still read the old value.		
+rotating-the-box	matrix	move-zeroes	Move Zeroes per row (stones slide right until an obstacle), then rotate.		
+candy-crush	matrix		Mark every run of three or more, crush, then apply gravity per column; repeat until stable.		1
+toeplitz-matrix	matrix		Every cell equals the cell up and to its left.		
+flood-fill	grid-dfs	number-of-islands	DFS from the start cell, recoloring cells of the original color (return early if the color is unchanged).		
+01-matrix	bfs	rotting-oranges	Multi-source BFS from every 0.		
+shortest-path-in-binary-matrix	bfs	rotting-oranges	BFS with 8 directions from the top-left corner.		
+nearest-exit-from-entrance-in-maze	bfs	shortest-path-in-binary-matrix	BFS from the entrance; the first border cell reached (other than the entrance) is the answer.		
+snakes-and-ladders	bfs	open-the-lock	BFS over squares, with the zigzag board numbering converted to (row, col).		
+minimum-genetic-mutation	bfs	word-ladder	Word Ladder on 8-letter genes over ACGT.		
+minimum-knight-moves	bfs	shortest-path-in-binary-matrix	BFS on knight moves; by symmetry, take abs() of the target, but let the search stray a couple of squares past the axes (to -2) since targets near the origin need it.		1
+shortest-path-to-get-food	bfs	shortest-path-in-binary-matrix	BFS from you until you step on food.		1
+shortest-path-in-a-grid-with-obstacles-elimination	bfs	shortest-path-in-binary-matrix	BFS where the state is (row, col, removals left).		
+bus-routes	bfs	word-ladder	BFS over routes rather than stops: a stop map tells you which routes connect.		
+number-of-provinces	union-find	number-of-connected-components-in-an-undirected-graph	Connected components from an adjacency matrix.		
+keys-and-rooms	graph-dfs		DFS from room 0, collecting keys; check that every room was visited.		
+reorder-routes-to-make-all-paths-lead-to-the-city-zero	graph-dfs		Store each road both ways, marking which direction is real; DFS from 0 and count roads pointing away.		
+is-graph-bipartite	graph-dfs		Two-color with BFS or DFS; a neighbor with your own color means no.		
+possible-bipartition	graph-dfs	is-graph-bipartite	Is Graph Bipartite on the dislike graph.		
+find-eventual-safe-states	topo-sort	course-schedule	Reverse the edges and run Kahn's from the terminal nodes (or DFS with three colors).		
+parallel-courses-iii	topo-sort	course-schedule-ii	Topological order where each course starts after its slowest prerequisite: longest path in a DAG.		
+making-a-large-island	grid-dfs	max-area-of-island	Label each island with an id and size, then try every water cell, adding the distinct neighboring islands.		
+number-of-distinct-islands	grid-dfs	number-of-islands	Record each island's shape as the path of directions taken by its DFS (with backtrack marks).		1
+number-of-closed-islands	grid-dfs	surrounded-regions	Surrounded Regions: sink everything touching the border, then count the islands left.		
+count-sub-islands	grid-dfs	number-of-islands	Flood fill each island in grid2; it's a sub-island only if every cell is also land in grid1.		
+most-stones-removed-with-same-row-or-column	union-find	number-of-connected-components-in-an-undirected-graph	Union each stone's row with its column; the answer is stones minus components.		
+satisfiability-of-equality-equations	union-find	redundant-connection	Union every a == b first, then check that no a != b pair shares a root.		
+number-of-operations-to-make-network-connected	union-find	number-of-connected-components-in-an-undirected-graph	You need components - 1 cables, and that's possible only if there are at least n - 1 cables.		
+the-earliest-moment-when-everyone-become-friends	union-find	number-of-connected-components-in-an-undirected-graph	Sort the logs by time and union until there's one component.		1
+make-lexicographically-smallest-array-by-swapping-elements	union-find	accounts-merge	Sort the values; neighbors within limit form a group, and each group's sorted values fill its sorted positions.		
+critical-connections-in-a-network	graph-dfs		Tarjan's bridges: an edge is critical if the child can't reach back above its parent (low-link).		
+number-of-ways-to-arrive-at-destination	dijkstra	network-delay-time	Dijkstra that also counts how many ways reach each node at its best distance.		
+path-with-maximum-probability	dijkstra	network-delay-time	Dijkstra with a max-heap of probabilities that multiply along the path.		
+sudoku-solver	backtracking	valid-sudoku	Valid Sudoku's sets, then backtrack over the empty cells.		
+combination-sum-iii	backtracking	combination-sum-ii	Choose k distinct digits from 1 to 9 that sum to n.		
+letter-case-permutation	backtracking	subsets	At each letter, branch on lower and upper case.		
+permutation-sequence	math	permutations	Don't enumerate: set k -= 1, then each digit is index k // (n - 1)! among those left, with k %= (n - 1)!.		
+remove-invalid-parentheses	bfs	minimum-remove-to-make-valid-parentheses	BFS over deletions one character at a time; the first level with a valid string is the answer.	Backtracking	
+search-suggestions-system	trie	implement-trie-prefix-tree	Sort the products; for each prefix, binary search (or walk a trie) and take the first three.		
+longest-word-in-dictionary	trie	implement-trie-prefix-tree	Build a trie, then DFS only through nodes that end a word.		
+replace-words	trie	implement-trie-prefix-tree	Insert the roots; for each word, walk the trie and stop at the first root that ends.		
+design-search-autocomplete-system	trie	search-suggestions-system	Each trie node keeps counts of sentences below it; a query walks the prefix and ranks the top three.		1
+concatenated-words	dp-1d	word-break	Word Break for every word, using the other words as the dictionary.	Tries	
+palindrome-pairs	trie		For each word, look up the reverse of a prefix or suffix whose remaining part is a palindrome (a dict of reversed words works).		
+dot-product-of-two-sparse-vectors	hashmap		Store only the nonzero (index, value) pairs; two pointers over two sorted lists of pairs.		1
+valid-word-abbreviation	two-pointers		Walk both; a number in the abbreviation skips that many characters (and can't start with 0).		1
+custom-sort-string	counting		Count s, write out the letters in order's order, then everything else.		
+group-shifted-strings	counting	group-anagrams	Group Anagrams where the key is the differences between neighboring letters, mod 26.		1
+minimum-number-of-steps-to-make-two-strings-anagram	counting	valid-anagram	The letters of t that s has fewer of: the sum of the positive differences in the counts.		
+determine-if-two-strings-are-close	counting	valid-anagram	The same set of letters, and the same multiset of counts.		
+equal-row-and-column-pairs	hashmap		Count each row as a tuple, then look up each column's tuple.		
+pairs-of-songs-with-total-durations-divisible-by-60	hashmap	two-sum	Two Sum on remainders: pair t % 60 with (60 - t % 60) % 60.		
+rank-teams-by-votes	counting		Count each team's votes per position, then sort by those counts (descending) and the name.		
+invalid-transactions	simulation		A transaction is invalid if its amount exceeds 1000 or another with the same name in a different city is within 60 minutes; group by name and compare pairs.		
+find-all-duplicates-in-an-array	index-hash	contains-duplicate	Mark each value v by negating nums[v - 1]; a value that's already negative was seen.		
+find-all-numbers-disappeared-in-an-array	index-hash	find-all-duplicates-in-an-array	Mark the same way; the indices still positive at the end are the missing numbers.		
+set-mismatch	index-hash	find-all-duplicates-in-an-array	Marking finds the duplicate; the slot left positive is the missing one.		
+reverse-pairs	divide-conquer	sort-an-array	Merge sort, and before each merge count the pairs with left > 2 * right using two pointers.		
+count-of-smaller-numbers-after-self	divide-conquer	reverse-pairs	Merge sort over indices: while merging, each left element counts how many right elements jumped ahead of it.		

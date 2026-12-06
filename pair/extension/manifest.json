@@ -1,0 +1,66 @@
+{
+  "manifest_version": 3,
+  "name": "Pair for LeetCode and NeetCode",
+  "version": "1.1.0",
+  "description": "A coding helper beside LeetCode and NeetCode. Answers syntax questions and gives hints when you ask. Runs on the Mock Room.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEApSV/1Au1qPFYYCN+eq542MGHfCZVBuW/Gr9gkcE6ot8YEpiZOMKITiudnTA8drwNKvlKFijwdP3TIukKZ4CewxTMawTJKKZErlJoGVAlyV80yWUV5FLFnxSaA9ITgfLvhIG/XDIyWai0i5DDobdEjot0J5wgwIo4njULOpkxCeTcw/oB3o0Ce3NoQC1d6/UK3DRysn4cakcObNV/8A/E3YcT42aq4o7MYirOhQW/AceU2EQUw4IbAyN3NX07HKpudEV9Tp11H0j7/hurHVAsJst9WWajdxSQZz1XqoUoDkeI7KqZLh5lUV/zBqR7bxmPYV0J9CRIDGArEWn9oqdtFQIDAQAB",
+  "minimum_chrome_version": "111",
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "action": {
+    "default_title": "Pair settings",
+    "default_popup": "options.html",
+    "default_icon": {
+      "16": "icons/16.png",
+      "32": "icons/32.png"
+    }
+  },
+  "options_page": "options.html",
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1/*",
+    "http://localhost/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://leetcode.com/*",
+        "https://neetcode.io/*"
+      ],
+      "js": [
+        "bridge.js"
+      ],
+      "world": "MAIN",
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://leetcode.com/*",
+        "https://neetcode.io/*"
+      ],
+      "js": [
+        "pair-style.js",
+        "draw.js",
+        "pair.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "commands": {
+    "open-pair": {
+      "suggested_key": {
+        "default": "Alt+K"
+      },
+      "description": "Open Pair"
+    }
+  }
+}

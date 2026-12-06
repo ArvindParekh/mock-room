@@ -1,0 +1,526 @@
+tier	category	name	difficulty	neetcode_slug	leetcode_slug
+250	Arrays & Hashing	Concatenation of Array	Easy	concatenation-of-array	concatenation-of-array
+75	Arrays & Hashing	Contains Duplicate	Easy	duplicate-integer	contains-duplicate
+75	Arrays & Hashing	Valid Anagram	Easy	is-anagram	valid-anagram
+75	Arrays & Hashing	Two Sum	Easy	two-integer-sum	two-sum
+250	Arrays & Hashing	Longest Common Prefix	Easy	longest-common-prefix	longest-common-prefix
+75	Arrays & Hashing	Group Anagrams	Medium	anagram-groups	group-anagrams
+250	Arrays & Hashing	Remove Element	Easy	remove-element	remove-element
+250	Arrays & Hashing	Majority Element	Easy	majority-element	majority-element
+250	Arrays & Hashing	Design HashSet	Easy	design-hashset	design-hashset
+250	Arrays & Hashing	Design HashMap	Easy	design-hashmap	design-hashmap
+250	Arrays & Hashing	Sort an Array	Medium	sort-an-array	sort-an-array
+250	Arrays & Hashing	Sort Colors	Medium	sort-colors	sort-colors
+75	Arrays & Hashing	Top K Frequent Elements	Medium	top-k-elements-in-list	top-k-frequent-elements
+75	Arrays & Hashing	Encode and Decode Strings	Medium	string-encode-and-decode	encode-and-decode-strings
+250	Arrays & Hashing	Range Sum Query 2D Immutable	Medium	range-sum-query-2d-immutable	range-sum-query-2d-immutable
+75	Arrays & Hashing	Product of Array Except Self	Medium	products-of-array-discluding-self	product-of-array-except-self
+150	Arrays & Hashing	Valid Sudoku	Medium	valid-sudoku	valid-sudoku
+75	Arrays & Hashing	Longest Consecutive Sequence	Medium	longest-consecutive-sequence	longest-consecutive-sequence
+250	Arrays & Hashing	Best Time to Buy And Sell Stock II	Medium	best-time-to-buy-and-sell-stock-ii	best-time-to-buy-and-sell-stock-ii
+250	Arrays & Hashing	Majority Element II	Medium	majority-element-ii	majority-element-ii
+250	Arrays & Hashing	Subarray Sum Equals K	Medium	subarray-sum-equals-k	subarray-sum-equals-k
+250	Arrays & Hashing	First Missing Positive	Hard	first-missing-positive	first-missing-positive
+250	Two Pointers	Reverse String	Easy	reverse-string	reverse-string
+75	Two Pointers	Valid Palindrome	Easy	is-palindrome	valid-palindrome
+250	Two Pointers	Valid Palindrome II	Easy	valid-palindrome-ii	valid-palindrome-ii
+250	Two Pointers	Merge Strings Alternately	Easy	merge-strings-alternately	merge-strings-alternately
+250	Two Pointers	Merge Sorted Array	Easy	merge-sorted-array	merge-sorted-array
+250	Two Pointers	Remove Duplicates From Sorted Array	Easy	remove-duplicates-from-sorted-array	remove-duplicates-from-sorted-array
+150	Two Pointers	Two Sum II Input Array Is Sorted	Medium	two-integer-sum-ii	two-sum-ii-input-array-is-sorted
+75	Two Pointers	3Sum	Medium	three-integer-sum	3sum
+250	Two Pointers	4Sum	Medium	4sum	4sum
+250	Two Pointers	Rotate Array	Medium	rotate-array	rotate-array
+75	Two Pointers	Container With Most Water	Medium	max-water-container	container-with-most-water
+250	Two Pointers	Boats to Save People	Medium	boats-to-save-people	boats-to-save-people
+150	Two Pointers	Trapping Rain Water	Hard	trapping-rain-water	trapping-rain-water
+250	Sliding Window	Contains Duplicate II	Easy	contains-duplicate-ii	contains-duplicate-ii
+75	Sliding Window	Best Time to Buy And Sell Stock	Easy	buy-and-sell-crypto	best-time-to-buy-and-sell-stock
+75	Sliding Window	Longest Substring Without Repeating Characters	Medium	longest-substring-without-duplicates	longest-substring-without-repeating-characters
+75	Sliding Window	Longest Repeating Character Replacement	Medium	longest-repeating-substring-with-replacement	longest-repeating-character-replacement
+150	Sliding Window	Permutation In String	Medium	permutation-string	permutation-in-string
+250	Sliding Window	Minimum Size Subarray Sum	Medium	minimum-size-subarray-sum	minimum-size-subarray-sum
+250	Sliding Window	Find K Closest Elements	Medium	find-k-closest-elements	find-k-closest-elements
+75	Sliding Window	Minimum Window Substring	Hard	minimum-window-with-characters	minimum-window-substring
+150	Sliding Window	Sliding Window Maximum	Hard	sliding-window-maximum	sliding-window-maximum
+150	Binary Search	Binary Search	Easy	binary-search	binary-search
+250	Binary Search	Search Insert Position	Easy	search-insert-position	search-insert-position
+250	Binary Search	Guess Number Higher Or Lower	Easy	guess-number-higher-or-lower	guess-number-higher-or-lower
+250	Binary Search	Sqrt(x)	Easy	sqrtx	sqrtx
+150	Binary Search	Search a 2D Matrix	Medium	search-2d-matrix	search-a-2d-matrix
+150	Binary Search	Koko Eating Bananas	Medium	eating-bananas	koko-eating-bananas
+250	Binary Search	Capacity to Ship Packages Within D Days	Medium	capacity-to-ship-packages-within-d-days	capacity-to-ship-packages-within-d-days
+75	Binary Search	Find Minimum In Rotated Sorted Array	Medium	find-minimum-in-rotated-sorted-array	find-minimum-in-rotated-sorted-array
+75	Binary Search	Search In Rotated Sorted Array	Medium	find-target-in-rotated-sorted-array	search-in-rotated-sorted-array
+250	Binary Search	Search In Rotated Sorted Array II	Medium	search-in-rotated-sorted-array-ii	search-in-rotated-sorted-array-ii
+150	Binary Search	Time Based Key Value Store	Medium	time-based-key-value-store	time-based-key-value-store
+250	Binary Search	Split Array Largest Sum	Hard	split-array-largest-sum	split-array-largest-sum
+150	Binary Search	Median of Two Sorted Arrays	Hard	median-of-two-sorted-arrays	median-of-two-sorted-arrays
+250	Binary Search	Find in Mountain Array	Hard	find-in-mountain-array	find-in-mountain-array
+75	Linked List	Reverse Linked List	Easy	reverse-a-linked-list	reverse-linked-list
+75	Linked List	Merge Two Sorted Lists	Easy	merge-two-sorted-linked-lists	merge-two-sorted-lists
+75	Linked List	Linked List Cycle	Easy	linked-list-cycle-detection	linked-list-cycle
+75	Linked List	Reorder List	Medium	reorder-linked-list	reorder-list
+75	Linked List	Remove Nth Node From End of List	Medium	remove-node-from-end-of-linked-list	remove-nth-node-from-end-of-list
+150	Linked List	Copy List With Random Pointer	Medium	copy-linked-list-with-random-pointer	copy-list-with-random-pointer
+150	Linked List	Add Two Numbers	Medium	add-two-numbers	add-two-numbers
+150	Linked List	Find The Duplicate Number	Medium	find-duplicate-integer	find-the-duplicate-number
+250	Linked List	Reverse Linked List II	Medium	reverse-linked-list-ii	reverse-linked-list-ii
+250	Linked List	Design Circular Queue	Medium	design-circular-queue	design-circular-queue
+150	Linked List	LRU Cache	Medium	lru-cache	lru-cache
+250	Linked List	LFU Cache	Hard	lfu-cache	lfu-cache
+75	Linked List	Merge K Sorted Lists	Hard	merge-k-sorted-linked-lists	merge-k-sorted-lists
+150	Linked List	Reverse Nodes In K Group	Hard	reverse-nodes-in-k-group	reverse-nodes-in-k-group
+250	Stack	Baseball Game	Easy	baseball-game	baseball-game
+75	Stack	Valid Parentheses	Easy	validate-parentheses	valid-parentheses
+250	Stack	Implement Stack Using Queues	Easy	implement-stack-using-queues	implement-stack-using-queues
+250	Stack	Implement Queue using Stacks	Easy	implement-queue-using-stacks	implement-queue-using-stacks
+150	Stack	Min Stack	Medium	minimum-stack	min-stack
+150	Stack	Evaluate Reverse Polish Notation	Medium	evaluate-reverse-polish-notation	evaluate-reverse-polish-notation
+250	Stack	Asteroid Collision	Medium	asteroid-collision	asteroid-collision
+150	Stack	Daily Temperatures	Medium	daily-temperatures	daily-temperatures
+250	Stack	Online Stock Span	Medium	online-stock-span	online-stock-span
+150	Stack	Car Fleet	Medium	car-fleet	car-fleet
+250	Stack	Simplify Path	Medium	simplify-path	simplify-path
+250	Stack	Decode String	Medium	decode-string	decode-string
+250	Stack	Maximum Frequency Stack	Hard	maximum-frequency-stack	maximum-frequency-stack
+150	Stack	Largest Rectangle In Histogram	Hard	largest-rectangle-in-histogram	largest-rectangle-in-histogram
+250	Trees	Binary Tree Inorder Traversal	Easy	binary-tree-inorder-traversal	binary-tree-inorder-traversal
+250	Trees	Binary Tree Preorder Traversal	Easy	binary-tree-preorder-traversal	binary-tree-preorder-traversal
+250	Trees	Binary Tree Postorder Traversal	Easy	binary-tree-postorder-traversal	binary-tree-postorder-traversal
+75	Trees	Invert Binary Tree	Easy	invert-a-binary-tree	invert-binary-tree
+75	Trees	Maximum Depth of Binary Tree	Easy	depth-of-binary-tree	maximum-depth-of-binary-tree
+150	Trees	Diameter of Binary Tree	Easy	binary-tree-diameter	diameter-of-binary-tree
+150	Trees	Balanced Binary Tree	Easy	balanced-binary-tree	balanced-binary-tree
+75	Trees	Same Tree	Easy	same-binary-tree	same-tree
+75	Trees	Subtree of Another Tree	Easy	subtree-of-a-binary-tree	subtree-of-another-tree
+75	Trees	Lowest Common Ancestor of a Binary Search Tree	Medium	lowest-common-ancestor-in-binary-search-tree	lowest-common-ancestor-of-a-binary-search-tree
+250	Trees	Insert into a Binary Search Tree	Medium	insert-into-a-binary-search-tree	insert-into-a-binary-search-tree
+250	Trees	Delete Node in a BST	Medium	delete-node-in-a-bst	delete-node-in-a-bst
+75	Trees	Binary Tree Level Order Traversal	Medium	level-order-traversal-of-binary-tree	binary-tree-level-order-traversal
+150	Trees	Binary Tree Right Side View	Medium	binary-tree-right-side-view	binary-tree-right-side-view
+250	Trees	Construct Quad Tree	Medium	construct-quad-tree	construct-quad-tree
+150	Trees	Count Good Nodes In Binary Tree	Medium	count-good-nodes-in-binary-tree	count-good-nodes-in-binary-tree
+75	Trees	Validate Binary Search Tree	Medium	valid-binary-search-tree	validate-binary-search-tree
+75	Trees	Kth Smallest Element In a Bst	Medium	kth-smallest-integer-in-bst	kth-smallest-element-in-a-bst
+75	Trees	Construct Binary Tree From Preorder And Inorder Traversal	Medium	binary-tree-from-preorder-and-inorder-traversal	construct-binary-tree-from-preorder-and-inorder-traversal
+250	Trees	House Robber III	Medium	house-robber-iii	house-robber-iii
+250	Trees	Delete Leaves With a Given Value	Medium	delete-leaves-with-a-given-value	delete-leaves-with-a-given-value
+75	Trees	Binary Tree Maximum Path Sum	Hard	binary-tree-maximum-path-sum	binary-tree-maximum-path-sum
+75	Trees	Serialize And Deserialize Binary Tree	Hard	serialize-and-deserialize-binary-tree	serialize-and-deserialize-binary-tree
+75	Tries	Implement Trie Prefix Tree	Medium	implement-prefix-tree	implement-trie-prefix-tree
+75	Tries	Design Add And Search Words Data Structure	Medium	design-word-search-data-structure	design-add-and-search-words-data-structure
+250	Tries	Extra Characters in a String	Medium	extra-characters-in-a-string	extra-characters-in-a-string
+75	Tries	Word Search II	Hard	search-for-word-ii	word-search-ii
+250	Backtracking	Sum of All Subsets XOR Total	Easy	sum-of-all-subset-xor-totals	sum-of-all-subset-xor-totals
+150	Backtracking	Subsets	Medium	subsets	subsets
+75	Backtracking	Combination Sum	Medium	combination-target-sum	combination-sum
+150	Backtracking	Combination Sum II	Medium	combination-target-sum-ii	combination-sum-ii
+250	Backtracking	Combinations	Medium	combinations	combinations
+150	Backtracking	Permutations	Medium	permutations	permutations
+150	Backtracking	Subsets II	Medium	subsets-ii	subsets-ii
+250	Backtracking	Permutations II	Medium	permutations-ii	permutations-ii
+150	Backtracking	Generate Parentheses	Medium	generate-parentheses	generate-parentheses
+75	Backtracking	Word Search	Medium	search-for-word	word-search
+150	Backtracking	Palindrome Partitioning	Medium	palindrome-partitioning	palindrome-partitioning
+150	Backtracking	Letter Combinations of a Phone Number	Medium	combinations-of-a-phone-number	letter-combinations-of-a-phone-number
+250	Backtracking	Matchsticks to Square	Medium	matchsticks-to-square	matchsticks-to-square
+250	Backtracking	Partition to K Equal Sum Subsets	Medium	partition-to-k-equal-sum-subsets	partition-to-k-equal-sum-subsets
+150	Backtracking	N Queens	Hard	n-queens	n-queens
+250	Backtracking	N Queens II	Hard	n-queens-ii	n-queens-ii
+250	Backtracking	Word Break II	Hard	word-break-ii	word-break-ii
+150	Heap / Priority Queue	Kth Largest Element In a Stream	Easy	kth-largest-integer-in-a-stream	kth-largest-element-in-a-stream
+150	Heap / Priority Queue	Last Stone Weight	Easy	last-stone-weight	last-stone-weight
+150	Heap / Priority Queue	K Closest Points to Origin	Medium	k-closest-points-to-origin	k-closest-points-to-origin
+150	Heap / Priority Queue	Kth Largest Element In An Array	Medium	kth-largest-element-in-an-array	kth-largest-element-in-an-array
+150	Heap / Priority Queue	Task Scheduler	Medium	task-scheduling	task-scheduler
+150	Heap / Priority Queue	Design Twitter	Medium	design-twitter-feed	design-twitter
+250	Heap / Priority Queue	Single Threaded CPU	Medium	single-threaded-cpu	single-threaded-cpu
+250	Heap / Priority Queue	Reorganize String	Medium	reorganize-string	reorganize-string
+250	Heap / Priority Queue	Longest Happy String	Medium	longest-happy-string	longest-happy-string
+250	Heap / Priority Queue	Car Pooling	Medium	car-pooling	car-pooling
+75	Heap / Priority Queue	Find Median From Data Stream	Hard	find-median-in-a-data-stream	find-median-from-data-stream
+250	Heap / Priority Queue	IPO	Hard	ipo	ipo
+250	Graphs	Island Perimeter	Easy	island-perimeter	island-perimeter
+250	Graphs	Verifying An Alien Dictionary	Easy	verifying-an-alien-dictionary	verifying-an-alien-dictionary
+250	Graphs	Find the Town Judge	Easy	find-the-town-judge	find-the-town-judge
+75	Graphs	Number of Islands	Medium	count-number-of-islands	number-of-islands
+150	Graphs	Max Area of Island	Medium	max-area-of-island	max-area-of-island
+75	Graphs	Clone Graph	Medium	clone-graph	clone-graph
+150	Graphs	Walls And Gates	Medium	islands-and-treasure	walls-and-gates
+150	Graphs	Rotting Oranges	Medium	rotting-fruit	rotting-oranges
+75	Graphs	Pacific Atlantic Water Flow	Medium	pacific-atlantic-water-flow	pacific-atlantic-water-flow
+150	Graphs	Surrounded Regions	Medium	surrounded-regions	surrounded-regions
+250	Graphs	Open The Lock	Medium	open-the-lock	open-the-lock
+75	Graphs	Course Schedule	Medium	course-schedule	course-schedule
+150	Graphs	Course Schedule II	Medium	course-schedule-ii	course-schedule-ii
+75	Graphs	Graph Valid Tree	Medium	valid-tree	graph-valid-tree
+250	Graphs	Course Schedule IV	Medium	course-schedule-iv	course-schedule-iv
+75	Graphs	Number of Connected Components In An Undirected Graph	Medium	count-connected-components	number-of-connected-components-in-an-undirected-graph
+150	Graphs	Redundant Connection	Medium	redundant-connection	redundant-connection
+250	Graphs	Accounts Merge	Medium	accounts-merge	accounts-merge
+250	Graphs	Evaluate Division	Medium	evaluate-division	evaluate-division
+250	Graphs	Minimum Height Trees	Medium	minimum-height-trees	minimum-height-trees
+150	Graphs	Word Ladder	Hard	word-ladder	word-ladder
+250	Advanced Graphs	Path with Minimum Effort	Medium	path-with-minimum-effort	path-with-minimum-effort
+150	Advanced Graphs	Network Delay Time	Medium	network-delay-time	network-delay-time
+150	Advanced Graphs	Reconstruct Itinerary	Hard	reconstruct-flight-path	reconstruct-itinerary
+150	Advanced Graphs	Min Cost to Connect All Points	Medium	min-cost-to-connect-points	min-cost-to-connect-all-points
+150	Advanced Graphs	Swim In Rising Water	Hard	swim-in-rising-water	swim-in-rising-water
+75	Advanced Graphs	Alien Dictionary	Hard	foreign-dictionary	alien-dictionary
+150	Advanced Graphs	Cheapest Flights Within K Stops	Medium	cheapest-flight-path	cheapest-flights-within-k-stops
+250	Advanced Graphs	Find Critical and Pseudo Critical Edges in Minimum Spanning Tree	Hard	find-critical-and-pseudo-critical-edges-in-minimum-spanning-tree	find-critical-and-pseudo-critical-edges-in-minimum-spanning-tree
+250	Advanced Graphs	Build a Matrix With Conditions	Hard	build-a-matrix-with-conditions	build-a-matrix-with-conditions
+250	Advanced Graphs	Greatest Common Divisor Traversal	Hard	greatest-common-divisor-traversal	greatest-common-divisor-traversal
+75	1-D Dynamic Programming	Climbing Stairs	Easy	climbing-stairs	climbing-stairs
+150	1-D Dynamic Programming	Min Cost Climbing Stairs	Easy	min-cost-climbing-stairs	min-cost-climbing-stairs
+250	1-D Dynamic Programming	N-th Tribonacci Number	Easy	n-th-tribonacci-number	n-th-tribonacci-number
+75	1-D Dynamic Programming	House Robber	Medium	house-robber	house-robber
+75	1-D Dynamic Programming	House Robber II	Medium	house-robber-ii	house-robber-ii
+75	1-D Dynamic Programming	Longest Palindromic Substring	Medium	longest-palindromic-substring	longest-palindromic-substring
+75	1-D Dynamic Programming	Palindromic Substrings	Medium	palindromic-substrings	palindromic-substrings
+75	1-D Dynamic Programming	Decode Ways	Medium	decode-ways	decode-ways
+75	1-D Dynamic Programming	Coin Change	Medium	coin-change	coin-change
+75	1-D Dynamic Programming	Maximum Product Subarray	Medium	maximum-product-subarray	maximum-product-subarray
+75	1-D Dynamic Programming	Word Break	Medium	word-break	word-break
+75	1-D Dynamic Programming	Longest Increasing Subsequence	Medium	longest-increasing-subsequence	longest-increasing-subsequence
+150	1-D Dynamic Programming	Partition Equal Subset Sum	Medium	partition-equal-subset-sum	partition-equal-subset-sum
+250	1-D Dynamic Programming	Combination Sum IV	Medium	combination-sum-iv	combination-sum-iv
+250	1-D Dynamic Programming	Perfect Squares	Medium	perfect-squares	perfect-squares
+250	1-D Dynamic Programming	Integer Break	Medium	integer-break	integer-break
+250	1-D Dynamic Programming	Stone Game III	Hard	stone-game-iii	stone-game-iii
+75	2-D Dynamic Programming	Unique Paths	Medium	count-paths	unique-paths
+250	2-D Dynamic Programming	Unique Paths II	Medium	unique-paths-ii	unique-paths-ii
+250	2-D Dynamic Programming	Minimum Path Sum	Medium	minimum-path-sum	minimum-path-sum
+75	2-D Dynamic Programming	Longest Common Subsequence	Medium	longest-common-subsequence	longest-common-subsequence
+250	2-D Dynamic Programming	Last Stone Weight II	Medium	last-stone-weight-ii	last-stone-weight-ii
+150	2-D Dynamic Programming	Best Time to Buy And Sell Stock With Cooldown	Medium	buy-and-sell-crypto-with-cooldown	best-time-to-buy-and-sell-stock-with-cooldown
+150	2-D Dynamic Programming	Coin Change II	Medium	coin-change-ii	coin-change-ii
+150	2-D Dynamic Programming	Target Sum	Medium	target-sum	target-sum
+150	2-D Dynamic Programming	Interleaving String	Medium	interleaving-string	interleaving-string
+250	2-D Dynamic Programming	Stone Game	Medium	stone-game	stone-game
+250	2-D Dynamic Programming	Stone Game II	Medium	stone-game-ii	stone-game-ii
+150	2-D Dynamic Programming	Longest Increasing Path In a Matrix	Hard	longest-increasing-path-in-matrix	longest-increasing-path-in-a-matrix
+150	2-D Dynamic Programming	Distinct Subsequences	Hard	count-subsequences	distinct-subsequences
+150	2-D Dynamic Programming	Edit Distance	Medium	edit-distance	edit-distance
+150	2-D Dynamic Programming	Burst Balloons	Hard	burst-balloons	burst-balloons
+150	2-D Dynamic Programming	Regular Expression Matching	Hard	regular-expression-matching	regular-expression-matching
+250	Greedy	Lemonade Change	Easy	lemonade-change	lemonade-change
+75	Greedy	Maximum Subarray	Medium	maximum-subarray	maximum-subarray
+250	Greedy	Maximum Sum Circular Subarray	Medium	maximum-sum-circular-subarray	maximum-sum-circular-subarray
+250	Greedy	Longest Turbulent Subarray	Medium	longest-turbulent-subarray	longest-turbulent-subarray
+75	Greedy	Jump Game	Medium	jump-game	jump-game
+150	Greedy	Jump Game II	Medium	jump-game-ii	jump-game-ii
+250	Greedy	Jump Game VII	Medium	jump-game-vii	jump-game-vii
+150	Greedy	Gas Station	Medium	gas-station	gas-station
+150	Greedy	Hand of Straights	Medium	hand-of-straights	hand-of-straights
+250	Greedy	Dota2 Senate	Medium	dota2-senate	dota2-senate
+150	Greedy	Merge Triplets to Form Target Triplet	Medium	merge-triplets-to-form-target	merge-triplets-to-form-target-triplet
+150	Greedy	Partition Labels	Medium	partition-labels	partition-labels
+150	Greedy	Valid Parenthesis String	Medium	valid-parenthesis-string	valid-parenthesis-string
+250	Greedy	Candy	Hard	candy	candy
+75	Intervals	Insert Interval	Medium	insert-new-interval	insert-interval
+75	Intervals	Merge Intervals	Medium	merge-intervals	merge-intervals
+75	Intervals	Non Overlapping Intervals	Medium	non-overlapping-intervals	non-overlapping-intervals
+75	Intervals	Meeting Rooms	Easy	meeting-schedule	meeting-rooms
+75	Intervals	Meeting Rooms II	Medium	meeting-schedule-ii	meeting-rooms-ii
+250	Intervals	Meeting Rooms III	Hard	meeting-rooms-iii	meeting-rooms-iii
+150	Intervals	Minimum Interval to Include Each Query	Hard	minimum-interval-including-query	minimum-interval-to-include-each-query
+150	Bit Manipulation	Single Number	Easy	single-number	single-number
+75	Bit Manipulation	Number of 1 Bits	Easy	number-of-one-bits	number-of-1-bits
+75	Bit Manipulation	Counting Bits	Easy	counting-bits	counting-bits
+250	Bit Manipulation	Add Binary	Easy	add-binary	add-binary
+75	Bit Manipulation	Reverse Bits	Easy	reverse-bits	reverse-bits
+75	Bit Manipulation	Missing Number	Easy	missing-number	missing-number
+75	Bit Manipulation	Sum of Two Integers	Medium	sum-of-two-integers	sum-of-two-integers
+150	Bit Manipulation	Reverse Integer	Medium	reverse-integer	reverse-integer
+250	Bit Manipulation	Bitwise AND of Numbers Range	Medium	bitwise-and-of-numbers-range	bitwise-and-of-numbers-range
+250	Bit Manipulation	Minimum Array End	Medium	minimum-array-end	minimum-array-end
+250	Math & Geometry	Excel Sheet Column Title	Easy	excel-sheet-column-title	excel-sheet-column-title
+250	Math & Geometry	Greatest Common Divisor of Strings	Easy	greatest-common-divisor-of-strings	greatest-common-divisor-of-strings
+250	Math & Geometry	Insert Greatest Common Divisors in Linked List	Medium	insert-greatest-common-divisors-in-linked-list	insert-greatest-common-divisors-in-linked-list
+250	Math & Geometry	Transpose Matrix	Easy	transpose-matrix	transpose-matrix
+75	Math & Geometry	Rotate Image	Medium	rotate-matrix	rotate-image
+75	Math & Geometry	Spiral Matrix	Medium	spiral-matrix	spiral-matrix
+75	Math & Geometry	Set Matrix Zeroes	Medium	set-zeroes-in-matrix	set-matrix-zeroes
+150	Math & Geometry	Happy Number	Easy	non-cyclical-number	happy-number
+150	Math & Geometry	Plus One	Easy	plus-one	plus-one
+250	Math & Geometry	Roman to Integer	Easy	roman-to-integer	roman-to-integer
+150	Math & Geometry	Pow(x, n)	Medium	pow-x-n	powx-n
+150	Math & Geometry	Multiply Strings	Medium	multiply-strings	multiply-strings
+150	Math & Geometry	Detect Squares	Medium	count-squares	detect-squares
+plus	Two Pointers	Move Zeroes	Easy	move-zeroes	move-zeroes
+plus	Two Pointers	Squares of a Sorted Array	Easy	squares-of-a-sorted-array	squares-of-a-sorted-array
+plus	Two Pointers	3Sum Closest	Medium	3sum-closest	3sum-closest
+plus	Two Pointers	Remove Duplicates from Sorted Array II	Medium	remove-duplicates-from-sorted-array-ii	remove-duplicates-from-sorted-array-ii
+plus	Two Pointers	Backspace String Compare	Easy	backspace-string-compare	backspace-string-compare
+plus	Two Pointers	Is Subsequence	Easy	is-subsequence	is-subsequence
+plus	Two Pointers	Reverse Vowels of a String	Easy	reverse-vowels-of-a-string	reverse-vowels-of-a-string
+plus	Arrays & Hashing	Reverse Words in a String	Medium	reverse-words-in-a-string	reverse-words-in-a-string
+plus	Two Pointers	String Compression	Medium	string-compression	string-compression
+plus	Arrays & Hashing	Max Number of K-Sum Pairs	Medium	max-number-of-k-sum-pairs	max-number-of-k-sum-pairs
+plus	Greedy	Increasing Triplet Subsequence	Medium	increasing-triplet-subsequence	increasing-triplet-subsequence
+plus	Greedy	Can Place Flowers	Easy	can-place-flowers	can-place-flowers
+plus	Two Pointers	Next Permutation	Medium	next-permutation	next-permutation
+plus	Arrays & Hashing	Sort Characters By Frequency	Medium	sort-characters-by-frequency	sort-characters-by-frequency
+plus	Arrays & Hashing	First Unique Character in a String	Easy	first-unique-character-in-a-string	first-unique-character-in-a-string
+plus	Arrays & Hashing	Ransom Note	Easy	ransom-note	ransom-note
+plus	Arrays & Hashing	Isomorphic Strings	Easy	isomorphic-strings	isomorphic-strings
+plus	Arrays & Hashing	Word Pattern	Easy	word-pattern	word-pattern
+plus	Arrays & Hashing	Longest Palindrome	Easy	longest-palindrome	longest-palindrome
+plus	Arrays & Hashing	Contiguous Array	Medium	contiguous-array	contiguous-array
+plus	Arrays & Hashing	Subarray Sums Divisible by K	Medium	subarray-sums-divisible-by-k	subarray-sums-divisible-by-k
+plus	Arrays & Hashing	Continuous Subarray Sum	Medium	continuous-subarray-sum	continuous-subarray-sum
+plus	Arrays & Hashing	Binary Subarrays With Sum	Medium	binary-subarrays-with-sum	binary-subarrays-with-sum
+plus	Arrays & Hashing	Count Number of Nice Subarrays	Medium	count-number-of-nice-subarrays	count-number-of-nice-subarrays
+plus	Arrays & Hashing	Find Pivot Index	Easy	find-pivot-index	find-pivot-index
+plus	Arrays & Hashing	Range Sum Query - Immutable	Easy	range-sum-query-immutable	range-sum-query-immutable
+plus	Trees	Path Sum III	Medium	path-sum-iii	path-sum-iii
+plus	Sliding Window	Maximum Average Subarray I	Easy	maximum-average-subarray-i	maximum-average-subarray-i
+plus	Sliding Window	Maximum Number of Vowels in a Substring of Given Length	Medium	maximum-number-of-vowels-in-a-substring-of-given-length	maximum-number-of-vowels-in-a-substring-of-given-length
+plus	Sliding Window	Max Consecutive Ones III	Medium	max-consecutive-ones-iii	max-consecutive-ones-iii
+plus	Sliding Window	Longest Subarray of 1's After Deleting One Element	Medium	longest-subarray-of-1s-after-deleting-one-element	longest-subarray-of-1s-after-deleting-one-element
+plus	Sliding Window	Fruit Into Baskets	Medium	fruit-into-baskets	fruit-into-baskets
+plus	Sliding Window	Find All Anagrams in a String	Medium	find-all-anagrams-in-a-string	find-all-anagrams-in-a-string
+plus	Sliding Window	Subarray Product Less Than K	Medium	subarray-product-less-than-k	subarray-product-less-than-k
+plus	Sliding Window	Maximum Points You Can Obtain from Cards	Medium	maximum-points-you-can-obtain-from-cards	maximum-points-you-can-obtain-from-cards
+plus	Sliding Window	Frequency of the Most Frequent Element	Medium	frequency-of-the-most-frequent-element	frequency-of-the-most-frequent-element
+plus	Sliding Window	Longest Continuous Subarray With Absolute Diff Less Than or Equal to Limit	Medium	longest-continuous-subarray-with-absolute-diff-less-than-or-equal-to-limit	longest-continuous-subarray-with-absolute-diff-less-than-or-equal-to-limit
+plus	Sliding Window	Subarrays with K Different Integers	Hard	subarrays-with-k-different-integers	subarrays-with-k-different-integers
+plus	Sliding Window	Number of Substrings Containing All Three Characters	Medium	number-of-substrings-containing-all-three-characters	number-of-substrings-containing-all-three-characters
+plus	Sliding Window	Minimum Operations to Reduce X to Zero	Medium	minimum-operations-to-reduce-x-to-zero	minimum-operations-to-reduce-x-to-zero
+plus	Sliding Window	Shortest Subarray with Sum at Least K	Hard	shortest-subarray-with-sum-at-least-k	shortest-subarray-with-sum-at-least-k
+plus	Heap / Priority Queue	Sliding Window Median	Hard	sliding-window-median	sliding-window-median
+plus	Sliding Window	Substring with Concatenation of All Words	Hard	substring-with-concatenation-of-all-words	substring-with-concatenation-of-all-words
+plus	2-D Dynamic Programming	Minimum Window Subsequence	Hard	minimum-window-subsequence	minimum-window-subsequence
+plus	Sliding Window	Longest Substring with At Most K Distinct Characters	Medium	longest-substring-with-at-most-k-distinct-characters	longest-substring-with-at-most-k-distinct-characters
+plus	Stack	Remove K Digits	Medium	remove-k-digits	remove-k-digits
+plus	Stack	Remove Duplicate Letters	Medium	remove-duplicate-letters	remove-duplicate-letters
+plus	Stack	Next Greater Element I	Easy	next-greater-element-i	next-greater-element-i
+plus	Stack	Next Greater Element II	Medium	next-greater-element-ii	next-greater-element-ii
+plus	Stack	Sum of Subarray Minimums	Medium	sum-of-subarray-minimums	sum-of-subarray-minimums
+plus	Stack	Sum of Subarray Ranges	Medium	sum-of-subarray-ranges	sum-of-subarray-ranges
+plus	Stack	Maximal Rectangle	Hard	maximal-rectangle	maximal-rectangle
+plus	Stack	132 Pattern	Medium	132-pattern	132-pattern
+plus	Stack	Buildings With an Ocean View	Medium	buildings-with-an-ocean-view	buildings-with-an-ocean-view
+plus	Stack	Final Prices With a Special Discount in a Shop	Easy	final-prices-with-a-special-discount-in-a-shop	final-prices-with-a-special-discount-in-a-shop
+plus	Stack	Remove All Adjacent Duplicates In String	Easy	remove-all-adjacent-duplicates-in-string	remove-all-adjacent-duplicates-in-string
+plus	Stack	Remove All Adjacent Duplicates in String II	Medium	remove-all-adjacent-duplicates-in-string-ii	remove-all-adjacent-duplicates-in-string-ii
+plus	Stack	Minimum Remove to Make Valid Parentheses	Medium	minimum-remove-to-make-valid-parentheses	minimum-remove-to-make-valid-parentheses
+plus	Stack	Minimum Add to Make Parentheses Valid	Medium	minimum-add-to-make-parentheses-valid	minimum-add-to-make-parentheses-valid
+plus	Stack	Removing Stars From a String	Medium	removing-stars-from-a-string	removing-stars-from-a-string
+plus	Stack	Exclusive Time of Functions	Medium	exclusive-time-of-functions	exclusive-time-of-functions
+plus	Stack	Flatten Nested List Iterator	Medium	flatten-nested-list-iterator	flatten-nested-list-iterator
+plus	Stack	Basic Calculator II	Medium	basic-calculator-ii	basic-calculator-ii
+plus	Stack	Basic Calculator	Hard	basic-calculator	basic-calculator
+plus	Stack	Longest Valid Parentheses	Hard	longest-valid-parentheses	longest-valid-parentheses
+plus	Binary Search	Find First and Last Position of Element in Sorted Array	Medium	find-first-and-last-position-of-element-in-sorted-array	find-first-and-last-position-of-element-in-sorted-array
+plus	Binary Search	Find Peak Element	Medium	find-peak-element	find-peak-element
+plus	Binary Search	Peak Index in a Mountain Array	Medium	peak-index-in-a-mountain-array	peak-index-in-a-mountain-array
+plus	Binary Search	First Bad Version	Easy	first-bad-version	first-bad-version
+plus	Binary Search	Single Element in a Sorted Array	Medium	single-element-in-a-sorted-array	single-element-in-a-sorted-array
+plus	Two Pointers	Search a 2D Matrix II	Medium	search-a-2d-matrix-ii	search-a-2d-matrix-ii
+plus	Binary Search	Kth Smallest Element in a Sorted Matrix	Medium	kth-smallest-element-in-a-sorted-matrix	kth-smallest-element-in-a-sorted-matrix
+plus	Binary Search	Minimum Number of Days to Make m Bouquets	Medium	minimum-number-of-days-to-make-m-bouquets	minimum-number-of-days-to-make-m-bouquets
+plus	Binary Search	Find the Smallest Divisor Given a Threshold	Medium	find-the-smallest-divisor-given-a-threshold	find-the-smallest-divisor-given-a-threshold
+plus	Binary Search	Magnetic Force Between Two Balls	Medium	magnetic-force-between-two-balls	magnetic-force-between-two-balls
+plus	Binary Search	Successful Pairs of Spells and Potions	Medium	successful-pairs-of-spells-and-potions	successful-pairs-of-spells-and-potions
+plus	Binary Search	Kth Missing Positive Number	Easy	kth-missing-positive-number	kth-missing-positive-number
+plus	Binary Search	Snapshot Array	Medium	snapshot-array	snapshot-array
+plus	Binary Search	Random Pick with Weight	Medium	random-pick-with-weight	random-pick-with-weight
+plus	Arrays & Hashing	H-Index	Medium	h-index	h-index
+plus	Arrays & Hashing	Insert Delete GetRandom O(1)	Medium	insert-delete-getrandom-o1	insert-delete-getrandom-o1
+plus	Arrays & Hashing	Logger Rate Limiter	Easy	logger-rate-limiter	logger-rate-limiter
+plus	Arrays & Hashing	Design Hit Counter	Medium	design-hit-counter	design-hit-counter
+plus	Arrays & Hashing	Design Underground System	Medium	design-underground-system	design-underground-system
+plus	Arrays & Hashing	Design Browser History	Medium	design-browser-history	design-browser-history
+plus	Arrays & Hashing	Design Authentication Manager	Medium	design-authentication-manager	design-authentication-manager
+plus	Arrays & Hashing	Design Memory Allocator	Medium	design-memory-allocator	design-memory-allocator
+plus	Arrays & Hashing	Simple Bank System	Medium	simple-bank-system	simple-bank-system
+plus	Tries	Design File System	Medium	design-file-system	design-file-system
+plus	Tries	Design In-Memory File System	Hard	design-in-memory-file-system	design-in-memory-file-system
+plus	Trees	Time Needed to Inform All Employees	Medium	time-needed-to-inform-all-employees	time-needed-to-inform-all-employees
+plus	Arrays & Hashing	Stock Price Fluctuation 	Medium	stock-price-fluctuation	stock-price-fluctuation
+plus	Arrays & Hashing	All O`one Data Structure	Hard	all-oone-data-structure	all-oone-data-structure
+plus	Arrays & Hashing	Max Stack	Hard	max-stack	max-stack
+plus	Arrays & Hashing	Design Tic-Tac-Toe	Medium	design-tic-tac-toe	design-tic-tac-toe
+plus	Sliding Window	Moving Average from Data Stream	Easy	moving-average-from-data-stream	moving-average-from-data-stream
+plus	Arrays & Hashing	First Unique Number	Medium	first-unique-number	first-unique-number
+plus	Arrays & Hashing	Encode and Decode TinyURL	Medium	encode-and-decode-tinyurl	encode-and-decode-tinyurl
+plus	Trees	Lowest Common Ancestor of a Binary Tree	Medium	lowest-common-ancestor-of-a-binary-tree	lowest-common-ancestor-of-a-binary-tree
+plus	Trees	Lowest Common Ancestor of a Binary Tree III	Medium	lowest-common-ancestor-of-a-binary-tree-iii	lowest-common-ancestor-of-a-binary-tree-iii
+plus	Trees	Binary Tree Zigzag Level Order Traversal	Medium	binary-tree-zigzag-level-order-traversal	binary-tree-zigzag-level-order-traversal
+plus	Trees	Average of Levels in Binary Tree	Easy	average-of-levels-in-binary-tree	average-of-levels-in-binary-tree
+plus	Trees	Maximum Level Sum of a Binary Tree	Medium	maximum-level-sum-of-a-binary-tree	maximum-level-sum-of-a-binary-tree
+plus	Trees	Maximum Width of Binary Tree	Medium	maximum-width-of-binary-tree	maximum-width-of-binary-tree
+plus	Trees	Minimum Depth of Binary Tree	Easy	minimum-depth-of-binary-tree	minimum-depth-of-binary-tree
+plus	Trees	Binary Tree Vertical Order Traversal	Medium	binary-tree-vertical-order-traversal	binary-tree-vertical-order-traversal
+plus	Trees	Vertical Order Traversal of a Binary Tree	Hard	vertical-order-traversal-of-a-binary-tree	vertical-order-traversal-of-a-binary-tree
+plus	Trees	Populating Next Right Pointers in Each Node II	Medium	populating-next-right-pointers-in-each-node-ii	populating-next-right-pointers-in-each-node-ii
+plus	Trees	Symmetric Tree	Easy	symmetric-tree	symmetric-tree
+plus	Trees	Path Sum	Easy	path-sum	path-sum
+plus	Trees	Path Sum II	Medium	path-sum-ii	path-sum-ii
+plus	Trees	Sum Root to Leaf Numbers	Medium	sum-root-to-leaf-numbers	sum-root-to-leaf-numbers
+plus	Trees	Binary Tree Paths	Easy	binary-tree-paths	binary-tree-paths
+plus	Trees	Merge Two Binary Trees	Easy	merge-two-binary-trees	merge-two-binary-trees
+plus	Trees	Leaf-Similar Trees	Easy	leaf-similar-trees	leaf-similar-trees
+plus	Trees	Longest ZigZag Path in a Binary Tree	Medium	longest-zigzag-path-in-a-binary-tree	longest-zigzag-path-in-a-binary-tree
+plus	Trees	Convert Sorted Array to Binary Search Tree	Easy	convert-sorted-array-to-binary-search-tree	convert-sorted-array-to-binary-search-tree
+plus	Trees	Construct Binary Tree from Inorder and Postorder Traversal	Medium	construct-binary-tree-from-inorder-and-postorder-traversal	construct-binary-tree-from-inorder-and-postorder-traversal
+plus	Trees	Maximum Binary Tree	Medium	maximum-binary-tree	maximum-binary-tree
+plus	Trees	Flatten Binary Tree to Linked List	Medium	flatten-binary-tree-to-linked-list	flatten-binary-tree-to-linked-list
+plus	Trees	Count Complete Tree Nodes	Medium	count-complete-tree-nodes	count-complete-tree-nodes
+plus	Trees	Binary Search Tree Iterator	Medium	binary-search-tree-iterator	binary-search-tree-iterator
+plus	Trees	Minimum Absolute Difference in BST	Easy	minimum-absolute-difference-in-bst	minimum-absolute-difference-in-bst
+plus	Trees	Search in a Binary Search Tree	Easy	search-in-a-binary-search-tree	search-in-a-binary-search-tree
+plus	Trees	Inorder Successor in BST	Medium	inorder-successor-in-bst	inorder-successor-in-bst
+plus	Trees	Closest Binary Search Tree Value	Easy	closest-binary-search-tree-value	closest-binary-search-tree-value
+plus	Trees	Range Sum of BST	Easy	range-sum-of-bst	range-sum-of-bst
+plus	Trees	All Nodes Distance K in Binary Tree	Medium	all-nodes-distance-k-in-binary-tree	all-nodes-distance-k-in-binary-tree
+plus	Trees	Amount of Time for Binary Tree to Be Infected	Medium	amount-of-time-for-binary-tree-to-be-infected	amount-of-time-for-binary-tree-to-be-infected
+plus	Trees	Step-By-Step Directions From a Binary Tree Node to Another	Medium	step-by-step-directions-from-a-binary-tree-node-to-another	step-by-step-directions-from-a-binary-tree-node-to-another
+plus	Trees	Binary Tree Cameras	Hard	binary-tree-cameras	binary-tree-cameras
+plus	Linked List	Odd Even Linked List	Medium	odd-even-linked-list	odd-even-linked-list
+plus	Linked List	Swap Nodes in Pairs	Medium	swap-nodes-in-pairs	swap-nodes-in-pairs
+plus	Linked List	Rotate List	Medium	rotate-list	rotate-list
+plus	Linked List	Sort List	Medium	sort-list	sort-list
+plus	Linked List	Partition List	Medium	partition-list	partition-list
+plus	Linked List	Remove Duplicates from Sorted List II	Medium	remove-duplicates-from-sorted-list-ii	remove-duplicates-from-sorted-list-ii
+plus	Linked List	Remove Linked List Elements	Easy	remove-linked-list-elements	remove-linked-list-elements
+plus	Linked List	Middle of the Linked List	Easy	middle-of-the-linked-list	middle-of-the-linked-list
+plus	Linked List	Linked List Cycle II	Medium	linked-list-cycle-ii	linked-list-cycle-ii
+plus	Linked List	Palindrome Linked List	Easy	palindrome-linked-list	palindrome-linked-list
+plus	Linked List	Intersection of Two Linked Lists	Easy	intersection-of-two-linked-lists	intersection-of-two-linked-lists
+plus	Linked List	Delete the Middle Node of a Linked List	Medium	delete-the-middle-node-of-a-linked-list	delete-the-middle-node-of-a-linked-list
+plus	Linked List	Maximum Twin Sum of a Linked List	Medium	maximum-twin-sum-of-a-linked-list	maximum-twin-sum-of-a-linked-list
+plus	Linked List	Flatten a Multilevel Doubly Linked List	Medium	flatten-a-multilevel-doubly-linked-list	flatten-a-multilevel-doubly-linked-list
+plus	Heap / Priority Queue	Top K Frequent Words	Medium	top-k-frequent-words	top-k-frequent-words
+plus	Heap / Priority Queue	Find K Pairs with Smallest Sums	Medium	find-k-pairs-with-smallest-sums	find-k-pairs-with-smallest-sums
+plus	Heap / Priority Queue	Smallest Range Covering Elements from K Lists	Hard	smallest-range-covering-elements-from-k-lists	smallest-range-covering-elements-from-k-lists
+plus	Heap / Priority Queue	Ugly Number II	Medium	ugly-number-ii	ugly-number-ii
+plus	Heap / Priority Queue	Maximum Number of Events That Can Be Attended	Medium	maximum-number-of-events-that-can-be-attended	maximum-number-of-events-that-can-be-attended
+plus	Heap / Priority Queue	Furthest Building You Can Reach	Medium	furthest-building-you-can-reach	furthest-building-you-can-reach
+plus	Heap / Priority Queue	Minimum Cost to Hire K Workers	Hard	minimum-cost-to-hire-k-workers	minimum-cost-to-hire-k-workers
+plus	Heap / Priority Queue	Maximum Subsequence Score	Medium	maximum-subsequence-score	maximum-subsequence-score
+plus	Heap / Priority Queue	Total Cost to Hire K Workers	Medium	total-cost-to-hire-k-workers	total-cost-to-hire-k-workers
+plus	Arrays & Hashing	Smallest Number in Infinite Set	Medium	smallest-number-in-infinite-set	smallest-number-in-infinite-set
+plus	Intervals	Interval List Intersections	Medium	interval-list-intersections	interval-list-intersections
+plus	Intervals	Minimum Number of Arrows to Burst Balloons	Medium	minimum-number-of-arrows-to-burst-balloons	minimum-number-of-arrows-to-burst-balloons
+plus	Intervals	Summary Ranges	Easy	summary-ranges	summary-ranges
+plus	Intervals	Employee Free Time	Hard	employee-free-time	employee-free-time
+plus	Intervals	My Calendar I	Medium	my-calendar-i	my-calendar-i
+plus	Intervals	Meeting Scheduler	Medium	meeting-scheduler	meeting-scheduler
+plus	Intervals	Maximum Profit in Job Scheduling	Hard	maximum-profit-in-job-scheduling	maximum-profit-in-job-scheduling
+plus	Intervals	Brightest Position on Street	Medium	brightest-position-on-street	brightest-position-on-street
+plus	Greedy	Largest Number	Medium	largest-number	largest-number
+plus	Greedy	Two City Scheduling	Medium	two-city-scheduling	two-city-scheduling
+plus	Greedy	Queue Reconstruction by Height	Medium	queue-reconstruction-by-height	queue-reconstruction-by-height
+plus	Greedy	Minimum Number of Taps to Open to Water a Garden	Hard	minimum-number-of-taps-to-open-to-water-a-garden	minimum-number-of-taps-to-open-to-water-a-garden
+plus	Greedy	Bag of Tokens	Medium	bag-of-tokens	bag-of-tokens
+plus	Greedy	Maximum Swap	Medium	maximum-swap	maximum-swap
+plus	Greedy	Break a Palindrome	Medium	break-a-palindrome	break-a-palindrome
+plus	Greedy	Split a String in Balanced Strings	Easy	split-a-string-in-balanced-strings	split-a-string-in-balanced-strings
+plus	2-D Dynamic Programming	Best Time to Buy and Sell Stock III	Hard	best-time-to-buy-and-sell-stock-iii	best-time-to-buy-and-sell-stock-iii
+plus	2-D Dynamic Programming	Best Time to Buy and Sell Stock IV	Hard	best-time-to-buy-and-sell-stock-iv	best-time-to-buy-and-sell-stock-iv
+plus	2-D Dynamic Programming	Best Time to Buy and Sell Stock with Transaction Fee	Medium	best-time-to-buy-and-sell-stock-with-transaction-fee	best-time-to-buy-and-sell-stock-with-transaction-fee
+plus	2-D Dynamic Programming	Paint House	Medium	paint-house	paint-house
+plus	1-D Dynamic Programming	Delete and Earn	Medium	delete-and-earn	delete-and-earn
+plus	1-D Dynamic Programming	Domino and Tromino Tiling	Medium	domino-and-tromino-tiling	domino-and-tromino-tiling
+plus	1-D Dynamic Programming	Pascal's Triangle	Easy	pascals-triangle	pascals-triangle
+plus	1-D Dynamic Programming	Fibonacci Number	Easy	fibonacci-number	fibonacci-number
+plus	2-D Dynamic Programming	Triangle	Medium	triangle	triangle
+plus	2-D Dynamic Programming	Minimum Falling Path Sum	Medium	minimum-falling-path-sum	minimum-falling-path-sum
+plus	2-D Dynamic Programming	Maximal Square	Medium	maximal-square	maximal-square
+plus	2-D Dynamic Programming	Count Square Submatrices with All Ones	Medium	count-square-submatrices-with-all-ones	count-square-submatrices-with-all-ones
+plus	1-D Dynamic Programming	Minimum Cost For Tickets	Medium	minimum-cost-for-tickets	minimum-cost-for-tickets
+plus	1-D Dynamic Programming	Longest String Chain	Medium	longest-string-chain	longest-string-chain
+plus	1-D Dynamic Programming	Russian Doll Envelopes	Hard	russian-doll-envelopes	russian-doll-envelopes
+plus	1-D Dynamic Programming	Number of Longest Increasing Subsequence	Medium	number-of-longest-increasing-subsequence	number-of-longest-increasing-subsequence
+plus	2-D Dynamic Programming	Longest Palindromic Subsequence	Medium	longest-palindromic-subsequence	longest-palindromic-subsequence
+plus	1-D Dynamic Programming	Partition Array for Maximum Sum	Medium	partition-array-for-maximum-sum	partition-array-for-maximum-sum
+plus	1-D Dynamic Programming	Frog Jump	Hard	frog-jump	frog-jump
+plus	1-D Dynamic Programming	Ones and Zeroes	Medium	ones-and-zeroes	ones-and-zeroes
+plus	2-D Dynamic Programming	Wildcard Matching	Hard	wildcard-matching	wildcard-matching
+plus	1-D Dynamic Programming	Longest Arithmetic Subsequence	Medium	longest-arithmetic-subsequence	longest-arithmetic-subsequence
+plus	2-D Dynamic Programming	Maximum Length of Repeated Subarray	Medium	maximum-length-of-repeated-subarray	maximum-length-of-repeated-subarray
+plus	2-D Dynamic Programming	Uncrossed Lines	Medium	uncrossed-lines	uncrossed-lines
+plus	2-D Dynamic Programming	Shortest Common Supersequence 	Hard	shortest-common-supersequence	shortest-common-supersequence
+plus	1-D Dynamic Programming	Palindrome Partitioning II	Hard	palindrome-partitioning-ii	palindrome-partitioning-ii
+plus	2-D Dynamic Programming	Predict the Winner	Medium	predict-the-winner	predict-the-winner
+plus	2-D Dynamic Programming	Minimum Difficulty of a Job Schedule	Hard	minimum-difficulty-of-a-job-schedule	minimum-difficulty-of-a-job-schedule
+plus	Math & Geometry	Count Primes	Medium	count-primes	count-primes
+plus	Math & Geometry	Palindrome Number	Easy	palindrome-number	palindrome-number
+plus	Math & Geometry	Integer to Roman	Medium	integer-to-roman	integer-to-roman
+plus	Arrays & Hashing	String to Integer (atoi)	Medium	string-to-integer-atoi	string-to-integer-atoi
+plus	Arrays & Hashing	Zigzag Conversion	Medium	zigzag-conversion	zigzag-conversion
+plus	Arrays & Hashing	Text Justification	Hard	text-justification	text-justification
+plus	Arrays & Hashing	Integer to English Words	Hard	integer-to-english-words	integer-to-english-words
+plus	Math & Geometry	Add Strings	Easy	add-strings	add-strings
+plus	Arrays & Hashing	Validate IP Address	Medium	validate-ip-address	validate-ip-address
+plus	Backtracking	Restore IP Addresses	Medium	restore-ip-addresses	restore-ip-addresses
+plus	Arrays & Hashing	Fizz Buzz	Easy	fizz-buzz	fizz-buzz
+plus	Math & Geometry	Max Points on a Line	Hard	max-points-on-a-line	max-points-on-a-line
+plus	Math & Geometry	Angle Between Hands of a Clock	Medium	angle-between-hands-of-a-clock	angle-between-hands-of-a-clock
+plus	Math & Geometry	Factorial Trailing Zeroes	Medium	factorial-trailing-zeroes	factorial-trailing-zeroes
+plus	Bit Manipulation	Single Number II	Medium	single-number-ii	single-number-ii
+plus	Math & Geometry	Spiral Matrix II	Medium	spiral-matrix-ii	spiral-matrix-ii
+plus	Math & Geometry	Diagonal Traverse	Medium	diagonal-traverse	diagonal-traverse
+plus	Math & Geometry	Game of Life	Medium	game-of-life	game-of-life
+plus	Math & Geometry	Rotating the Box	Medium	rotating-the-box	rotating-the-box
+plus	Math & Geometry	Candy Crush	Medium	candy-crush	candy-crush
+plus	Math & Geometry	Toeplitz Matrix	Easy	toeplitz-matrix	toeplitz-matrix
+plus	Graphs	Flood Fill	Easy	flood-fill	flood-fill
+plus	Graphs	01 Matrix	Medium	01-matrix	01-matrix
+plus	Graphs	Shortest Path in Binary Matrix	Medium	shortest-path-in-binary-matrix	shortest-path-in-binary-matrix
+plus	Graphs	Nearest Exit from Entrance in Maze	Medium	nearest-exit-from-entrance-in-maze	nearest-exit-from-entrance-in-maze
+plus	Graphs	Snakes and Ladders	Medium	snakes-and-ladders	snakes-and-ladders
+plus	Graphs	Minimum Genetic Mutation	Medium	minimum-genetic-mutation	minimum-genetic-mutation
+plus	Graphs	Minimum Knight Moves	Medium	minimum-knight-moves	minimum-knight-moves
+plus	Graphs	Shortest Path to Get Food	Medium	shortest-path-to-get-food	shortest-path-to-get-food
+plus	Graphs	Shortest Path in a Grid with Obstacles Elimination	Hard	shortest-path-in-a-grid-with-obstacles-elimination	shortest-path-in-a-grid-with-obstacles-elimination
+plus	Graphs	Bus Routes	Hard	bus-routes	bus-routes
+plus	Graphs	Number of Provinces	Medium	number-of-provinces	number-of-provinces
+plus	Graphs	Keys and Rooms	Medium	keys-and-rooms	keys-and-rooms
+plus	Graphs	Reorder Routes to Make All Paths Lead to the City Zero	Medium	reorder-routes-to-make-all-paths-lead-to-the-city-zero	reorder-routes-to-make-all-paths-lead-to-the-city-zero
+plus	Graphs	Is Graph Bipartite?	Medium	is-graph-bipartite	is-graph-bipartite
+plus	Graphs	Possible Bipartition	Medium	possible-bipartition	possible-bipartition
+plus	Graphs	Find Eventual Safe States	Medium	find-eventual-safe-states	find-eventual-safe-states
+plus	Graphs	Parallel Courses III	Hard	parallel-courses-iii	parallel-courses-iii
+plus	Graphs	Making A Large Island	Hard	making-a-large-island	making-a-large-island
+plus	Graphs	Number of Distinct Islands	Medium	number-of-distinct-islands	number-of-distinct-islands
+plus	Graphs	Number of Closed Islands	Medium	number-of-closed-islands	number-of-closed-islands
+plus	Graphs	Count Sub Islands	Medium	count-sub-islands	count-sub-islands
+plus	Graphs	Most Stones Removed with Same Row or Column	Medium	most-stones-removed-with-same-row-or-column	most-stones-removed-with-same-row-or-column
+plus	Graphs	Satisfiability of Equality Equations	Medium	satisfiability-of-equality-equations	satisfiability-of-equality-equations
+plus	Graphs	Number of Operations to Make Network Connected	Medium	number-of-operations-to-make-network-connected	number-of-operations-to-make-network-connected
+plus	Graphs	The Earliest Moment When Everyone Become Friends	Medium	the-earliest-moment-when-everyone-become-friends	the-earliest-moment-when-everyone-become-friends
+plus	Graphs	Make Lexicographically Smallest Array by Swapping Elements	Medium	make-lexicographically-smallest-array-by-swapping-elements	make-lexicographically-smallest-array-by-swapping-elements
+plus	Graphs	Critical Connections in a Network	Hard	critical-connections-in-a-network	critical-connections-in-a-network
+plus	Advanced Graphs	Number of Ways to Arrive at Destination	Medium	number-of-ways-to-arrive-at-destination	number-of-ways-to-arrive-at-destination
+plus	Advanced Graphs	Path with Maximum Probability	Medium	path-with-maximum-probability	path-with-maximum-probability
+plus	Backtracking	Sudoku Solver	Hard	sudoku-solver	sudoku-solver
+plus	Backtracking	Combination Sum III	Medium	combination-sum-iii	combination-sum-iii
+plus	Backtracking	Letter Case Permutation	Medium	letter-case-permutation	letter-case-permutation
+plus	Math & Geometry	Permutation Sequence	Hard	permutation-sequence	permutation-sequence
+plus	Backtracking	Remove Invalid Parentheses	Hard	remove-invalid-parentheses	remove-invalid-parentheses
+plus	Tries	Search Suggestions System	Medium	search-suggestions-system	search-suggestions-system
+plus	Tries	Longest Word in Dictionary	Medium	longest-word-in-dictionary	longest-word-in-dictionary
+plus	Tries	Replace Words	Medium	replace-words	replace-words
+plus	Tries	Design Search Autocomplete System	Hard	design-search-autocomplete-system	design-search-autocomplete-system
+plus	Tries	Concatenated Words	Hard	concatenated-words	concatenated-words
+plus	Tries	Palindrome Pairs	Hard	palindrome-pairs	palindrome-pairs
+plus	Arrays & Hashing	Dot Product of Two Sparse Vectors	Medium	dot-product-of-two-sparse-vectors	dot-product-of-two-sparse-vectors
+plus	Two Pointers	Valid Word Abbreviation	Easy	valid-word-abbreviation	valid-word-abbreviation
+plus	Arrays & Hashing	Custom Sort String	Medium	custom-sort-string	custom-sort-string
+plus	Arrays & Hashing	Group Shifted Strings	Medium	group-shifted-strings	group-shifted-strings
+plus	Arrays & Hashing	Minimum Number of Steps to Make Two Strings Anagram	Medium	minimum-number-of-steps-to-make-two-strings-anagram	minimum-number-of-steps-to-make-two-strings-anagram
+plus	Arrays & Hashing	Determine if Two Strings Are Close	Medium	determine-if-two-strings-are-close	determine-if-two-strings-are-close
+plus	Arrays & Hashing	Equal Row and Column Pairs	Medium	equal-row-and-column-pairs	equal-row-and-column-pairs
+plus	Arrays & Hashing	Pairs of Songs With Total Durations Divisible by 60	Medium	pairs-of-songs-with-total-durations-divisible-by-60	pairs-of-songs-with-total-durations-divisible-by-60
+plus	Arrays & Hashing	Rank Teams by Votes	Medium	rank-teams-by-votes	rank-teams-by-votes
+plus	Arrays & Hashing	Invalid Transactions	Medium	invalid-transactions	invalid-transactions
+plus	Arrays & Hashing	Find All Duplicates in an Array	Medium	find-all-duplicates-in-an-array	find-all-duplicates-in-an-array
+plus	Arrays & Hashing	Find All Numbers Disappeared in an Array	Easy	find-all-numbers-disappeared-in-an-array	find-all-numbers-disappeared-in-an-array
+plus	Arrays & Hashing	Set Mismatch	Easy	set-mismatch	set-mismatch
+plus	Arrays & Hashing	Reverse Pairs	Hard	reverse-pairs	reverse-pairs
+plus	Arrays & Hashing	Count of Smaller Numbers After Self	Hard	count-of-smaller-numbers-after-self	count-of-smaller-numbers-after-self

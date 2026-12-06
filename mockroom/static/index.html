@@ -1,0 +1,746 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#060609">
+<title>Mock Room</title>
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="/style.css">
+<script>window.ROOM_TOKEN = "__ROOM_TOKEN__";</script>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<div class="ambient" id="ambient" aria-hidden="true"></div>
+
+<!-- ============ app chrome (home and history) ============ -->
+<header class="nav" id="nav">
+  <a class="nav-brand" href="#/" data-route="home"><span class="nav-mark" aria-hidden="true"></span>Mock Room</a>
+  <nav class="nav-links" aria-label="Sections">
+    <a href="#/today" data-route="today">Today</a>
+    <a href="#/reps" data-route="reps">Reps</a>
+    <a href="#/you" data-route="you">You</a>
+    <a href="#/protocol" data-route="protocol">Protocol</a>
+    <a href="#/problems" data-route="problems">Practice</a>
+    <a href="#/" data-route="home">Mock rounds</a>
+    <a href="#/history" data-route="history">History</a>
+    <a href="/bakeoff.html">Voice Lab</a>
+  </nav>
+  <a class="nav-scoring" id="nav-scoring" hidden><span class="nav-scoring-dot" aria-hidden="true"></span>Scoring<span class="nav-scoring-time"></span></a>
+  <button class="nav-search" id="open-palette" type="button"><span data-icon="search"></span>Jump to<span class="keys" data-keys="ctrl K"></span></button>
+</header>
+
+<!-- Everything here runs on your subscription through Claude Code's own login, which expires now and then. -->
+<aside class="signin" id="signin" role="status" hidden>
+  <span class="signin-dot" aria-hidden="true"></span>
+  <p><b>Claude Code is signed out.</b> Rounds and Pair won't start. Run this in a terminal, then reload.</p>
+  <button class="pill pill-small copy-pill" id="signin-copy" type="button"><span data-icon="copy"></span><span class="copy-label">claude auth login</span></button>
+</aside>
+
+<!-- ============ home ============ -->
+<main id="home" class="view home">
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow" id="home-date"></p>
+      <h1 class="display" id="greeting">Ready when you are.</h1>
+      <p class="hero-sub" id="hero-sub">8 round types, each scored at the end.</p>
+      <div class="hero-actions">
+        <button class="cta" id="hero-start" type="button"><span class="cta-label" id="hero-start-label">Start a coding round</span><span class="cta-icon" data-icon="arrowRight"></span></button>
+        <a class="ghost" href="#rounds">Choose a round</a>
+      </div>
+      <div class="checks" aria-label="Before you start">
+        <button class="check" id="check-mic" type="button"><span class="check-well"><span class="bars check-bars" id="meter" aria-hidden="true"></span></span><span class="check-text"><b>Microphone</b><span id="mic-test-out">Tap to test</span></span></button>
+        <button class="check" id="check-voice" type="button"><span class="check-well" data-icon="speaker"></span><span class="check-text"><b id="check-voice-name">Voice</b><span id="check-voice-sub">Hear it</span></span></button>
+        <label class="check"><span class="check-well" data-icon="headphones"></span><span class="check-text"><b>Headphones</b><span>So you can interrupt</span></span><input id="headphones" type="checkbox" class="switch" role="switch"></label>
+      </div>
+    </div>
+    <div class="hero-stage">
+      <button class="hero-orb" id="hero-orb" type="button" aria-label="Hear your interviewer" title="Hear your interviewer"><canvas id="home-orb"></canvas></button>
+      <p class="hero-orb-caption" id="hero-orb-caption" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <a class="today-strip" id="today-strip" href="#/today" hidden>
+    <span class="today-strip-label">Today</span>
+    <span class="today-strip-text" id="today-strip-text"></span>
+    <span class="today-strip-go">Open Today <span data-icon="arrowRight"></span></span>
+  </a>
+
+  <section class="section" id="rounds">
+    <header class="section-head">
+      <p class="eyebrow">Rounds</p>
+      <h2>Pick a round.</h2>
+    </header>
+    <div class="bento" id="modes" role="list"></div>
+  </section>
+
+  <section class="section duo">
+    <div class="shell"><div class="core panel-list">
+      <header class="list-head"><h3>Coming up</h3><span class="list-meta" id="loops-meta"></span></header>
+      <div id="loops" class="rows"></div>
+    </div></div>
+    <div class="shell"><div class="core panel-list">
+      <header class="list-head"><h3>Recent rounds</h3><a class="list-link" href="#/history">All rounds</a></header>
+      <div id="recent" class="rows"></div>
+    </div></div>
+  </section>
+
+  <footer class="foot">
+    <span>Rounds save to <code>sessions/mocks/</code> in the app's folder</span>
+    <span class="keys-line"><span data-keys="ctrl enter"></span> hands over <span class="dot-sep"></span> <span data-keys="ctrl shift enter"></span> runs code</span>
+  </footer>
+</main>
+
+<!-- ============ history ============ -->
+<main id="history" class="view history" hidden>
+  <header class="page-head">
+    <p class="eyebrow">History</p>
+    <h1 class="display small">All rounds.</h1>
+    <p class="history-summary" id="history-summary"></p>
+  </header>
+  <div class="trends" id="history-trends"></div>
+  <div class="core"><div id="history-rows" class="rows rows-wide"></div></div>
+</main>
+
+<!-- ============ today ============ -->
+<!-- What /prep's scripts say to do today: the next unit, the coding queue, proofs waiting, the roadmap. -->
+<main id="today" class="view today" hidden>
+  <header class="page-head">
+    <p class="eyebrow" id="td-date">Today</p>
+    <h1 class="display small" id="td-title">Today</h1>
+    <p class="today-sub" id="td-sub"></p>
+    <ol class="day-strip" id="td-day" aria-label="The day, in order" hidden></ol>
+  </header>
+  <div id="td-sets" class="set-cards"></div>
+  <div class="today-grid" id="td-grid">
+    <div class="today-col">
+      <section class="core learn-card" id="td-learn"></section>
+      <section class="core panel-list">
+        <header class="list-head"><h3>Coding queue</h3><span class="list-meta" id="td-queue-meta"></span></header>
+        <div id="td-queue" class="queue"></div>
+      </section>
+    </div>
+    <div class="today-col">
+      <section class="core panel-list">
+        <header class="list-head"><h3>Ready to test</h3><span class="list-meta" id="td-prove-meta"></span></header>
+        <div id="td-prove" class="rows"></div>
+      </section>
+      <section class="core panel-list" id="td-notes-card" hidden>
+        <header class="list-head"><h3>Looked up while coding</h3><span class="list-meta" id="td-notes-meta"></span></header>
+        <div id="td-notes" class="lookups"></div>
+      </section>
+      <section class="core panel-list" id="td-advice-card" hidden>
+        <header class="list-head"><h3>From your last round</h3><a class="list-link" id="td-advice-link" href="#/history">Scorecard</a></header>
+        <div id="td-advice"></div>
+      </section>
+      <section class="core panel-list">
+        <header class="list-head"><h3>Roadmap</h3><span class="list-meta" id="td-road-meta"></span></header>
+        <div id="td-areas" class="areas"></div>
+        <div id="td-road" class="road"></div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<!-- ============ practice: problems picked for you (scripts/practice.py) ============ -->
+<main id="problems" class="view today problems" hidden>
+  <header class="page-head">
+    <p class="eyebrow" id="pb-eyebrow">Practice</p>
+    <h1 class="display small" id="pb-title">Practice.</h1>
+    <p class="today-sub" id="pb-sub"></p>
+  </header>
+  <div class="today-grid">
+    <div class="today-col">
+      <section class="core panel-list" id="pb-loop-card" hidden>
+        <header class="list-head"><h3>Before new problems</h3><span class="list-meta" id="pb-loop-meta"></span></header>
+        <div id="pb-loop" class="queue"></div>
+      </section>
+      <section class="core pb-focus" id="pb-focus" aria-live="polite"></section>
+      <section class="core panel-list" id="pb-set-card" hidden>
+        <header class="list-head"><h3 id="pb-set-title">Recent</h3><span class="list-meta" id="pb-set-meta"></span></header>
+        <div id="pb-set" class="pb-set"></div>
+      </section>
+      <section class="core panel-list">
+        <header class="list-head"><h3>Your patterns</h3><span class="list-meta" id="pb-pat-meta"></span></header>
+        <div class="pb-legend" aria-hidden="true"><span data-level="new">new</span><span data-level="untested">untested</span><span data-level="shaky">shaky</span><span data-level="okay">okay</span><span data-level="strong">strong</span></div>
+        <div id="pb-patterns" class="pb-patterns"></div>
+      </section>
+    </div>
+    <div class="today-col">
+      <section class="core pb-start" id="pb-start">
+        <header class="list-head"><h3>What comes next</h3><span class="list-meta" id="pb-bank-meta"></span></header>
+        <div class="pb-start-body">
+          <div class="field"><span class="field-label" id="pb-mode-label">Kind</span>
+            <select id="pb-mode" aria-labelledby="pb-mode-label">
+              <option value="mixed" data-short="Mixed">Mixed, unlabeled</option>
+              <option value="track" data-short="One pattern">One pattern, labeled</option>
+              <option value="company" data-short="Company">A company's most asked</option>
+            </select>
+            <span class="field-note" id="pb-mode-note"></span></div>
+          <label class="field" id="pb-track-wrap" hidden><span class="field-label">Pattern</span>
+            <span class="select"><select id="pb-track"></select></span></label>
+          <label class="field" id="pb-company-wrap" hidden><span class="field-label">Company</span>
+            <span class="select"><select id="pb-company"></select></span></label>
+          <label class="pb-premium"><input type="checkbox" id="pb-premium" class="switch" role="switch"><span>Include LeetCode Premium</span></label>
+          <button class="cta cta-wide" id="pb-go" type="button"><span class="cta-label">Get a problem</span><span class="cta-icon" data-icon="arrowRight"></span></button>
+          <p class="field-note" id="pb-go-note"></p>
+        </div>
+      </section>
+      <section class="core panel-list" id="pb-level-card" hidden>
+        <header class="list-head"><h3>How hard</h3><span class="list-meta" id="pb-level-meta"></span></header>
+        <div id="pb-level" class="pb-level-body"></div>
+      </section>
+      <section class="core panel-list" id="pb-gaps-card" hidden>
+        <header class="list-head"><h3>Learn next</h3><span class="list-meta">often asked, new or shaky for you</span></header>
+        <div id="pb-gaps" class="rows"></div>
+      </section>
+      <section class="core panel-list" id="pb-spot-card" hidden>
+        <header class="list-head"><h3>Spotting the pattern</h3><span class="list-meta" id="pb-spot-meta"></span></header>
+        <div id="pb-spot" class="pb-spot"></div>
+      </section>
+      <p class="pb-sources" id="pb-sources"></p>
+    </div>
+  </div>
+</main>
+
+<!-- ============ configure sheet ============ -->
+<div id="sheet" class="sheet" hidden>
+  <div class="sheet-scrim" id="sheet-scrim"></div>
+  <aside class="sheet-panel" role="dialog" aria-modal="true" aria-labelledby="mode-title">
+    <header class="sheet-head">
+      <div class="sheet-art" id="sheet-art" aria-hidden="true"></div>
+      <button class="icon-btn sheet-close" id="sheet-close" type="button" aria-label="Close"><span data-icon="x"></span></button>
+      <p class="eyebrow" id="mode-surface"></p>
+      <h2 id="mode-title">Coding</h2>
+      <p id="mode-blurb" class="sheet-blurb"></p>
+    </header>
+    <div class="sheet-body">
+      <div class="retake-note" id="retake-note" hidden><span data-icon="history"></span><p></p></div>
+      <div class="retake-note drill-note" id="drill-note" hidden><span data-icon="mic"></span><p></p></div>
+      <section class="field-group">
+        <label class="field" id="company-wrap"><span class="field-label">Company</span>
+          <span class="select"><select id="company"><option value="">Any strong company</option></select></span>
+          <span class="field-note" id="company-note"></span></label>
+        <label class="field" id="problem-wrap"><span class="field-label">Problem</span>
+          <span class="select"><select id="problem">
+            <option value="covered">Unseen, from topics I've studied</option>
+            <option value="any">Unseen, any topic</option>
+            <option value="company">The company's style</option>
+            <option value="custom">A specific one…</option>
+          </select></span></label>
+        <div class="field" id="shape-wrap" hidden><span class="field-label" id="shape-label">Shape</span>
+          <select id="shape" aria-labelledby="shape-label">
+            <option value="api" data-short="API">API only</option>
+            <option value="fullstack" data-short="Full stack">Full stack: API and React</option>
+          </select>
+          <span class="field-note" id="shape-note"></span></div>
+        <label class="field" id="topic-wrap"><span class="field-label">Topic</span>
+          <input id="topic" class="input" type="text" placeholder="Interviewer's choice if empty" autocomplete="off" spellcheck="false"></label>
+        <label class="field" id="unit-wrap"><span class="field-label">Test a map unit</span>
+          <span class="select"><select id="unit"><option value="">None</option></select></span>
+          <span class="field-note" id="unit-note"></span></label>
+        <div class="field" id="editor-wrap-choice"><span class="field-label" id="editor-label-text">Editor</span>
+          <select id="editor-choice" aria-labelledby="editor-label-text">
+            <option value="nvim" data-short="My Neovim">My Neovim</option>
+            <option value="coderpad" data-short="CoderPad">CoderPad-style</option>
+          </select>
+          <span class="field-note" id="editor-note"></span></div>
+        <div class="field field-row"><label class="field-label" for="minutes">Length</label>
+          <span class="stepper">
+            <button type="button" class="stepper-btn" data-step="-5" aria-label="5 minutes shorter"><span data-icon="minus"></span></button>
+            <input id="minutes" type="number" min="5" max="90" step="5" value="45" inputmode="numeric">
+            <span class="stepper-unit">min</span>
+            <button type="button" class="stepper-btn" data-step="5" aria-label="5 minutes longer"><span data-icon="plus"></span></button>
+          </span></div>
+      </section>
+
+      <details class="field-group audio" id="audio-group">
+        <summary><span>Voice and hearing</span><span class="summary-meta" id="audio-summary"></span><span class="summary-chev" data-icon="chevronDown"></span></summary>
+        <label class="field"><span class="field-label">Speech recognition</span>
+          <span class="select"><select id="stt"></select></span>
+          <span class="field-note" id="bakeoff-note"></span></label>
+        <div class="field"><span class="field-label" id="patience-label">Wait for me to finish</span>
+          <select id="patience" aria-labelledby="patience-label">
+            <option value="quick" data-short="Quick">Quick</option>
+            <option value="normal" data-short="Normal">Normal</option>
+            <option value="patient" data-short="Patient">Patient</option>
+          </select>
+          <span class="field-note" id="patience-note"></span></div>
+        <label class="field"><span class="field-label">Interviewer voice</span>
+          <span class="select"><select id="voice-service"></select></span></label>
+        <div class="field"><label class="field-label" for="voice">Speaker</label>
+          <span class="field-inline"><span class="select"><select id="voice"></select></span>
+            <button id="voice-test" type="button" class="pill"><span data-icon="play"></span><span class="btn-label">Play</span></button></span>
+          <span class="field-note" id="voice-note"></span></div>
+        <label class="field field-row"><span class="field-label">Captions</span>
+          <input id="captions" type="checkbox" class="switch" role="switch" checked></label>
+        <div class="field"><span class="field-row"><span class="field-label">Microphone</span>
+          <span class="field-inline"><span class="bars check-bars" id="sheet-meter" aria-hidden="true"></span><button id="mic-test" type="button" class="pill">Test</button></span></span>
+          <span class="field-note" id="mic-test-note">Listens for 8 s and shows what it heard.</span></div>
+      </details>
+    </div>
+    <footer class="sheet-foot">
+      <p id="start-error" class="inline-error" role="alert" hidden></p>
+      <button id="start" class="cta cta-wide" type="button"><span class="cta-label">Start interview</span><span class="cta-icon" data-icon="arrowRight"></span></button>
+      <span class="sheet-hint"><span data-keys="ctrl enter"></span> to start</span>
+    </footer>
+  </aside>
+</div>
+
+<!-- ============ room ============ -->
+<div id="room" class="room" hidden>
+  <header class="toolbar">
+    <div class="tb-lead">
+      <span class="tb-title" id="round-name">Coding</span>
+      <span class="tb-sub" id="round-company"></span>
+      <button class="tb-phase" id="round-phase" type="button" hidden></button>
+    </div>
+    <div id="island" class="presence" data-state="listening">
+      <canvas id="presence-orb" class="presence-orb" aria-hidden="true"></canvas>
+      <span id="state" class="presence-label">Listening</span>
+      <span class="presence-sep" aria-hidden="true"></span>
+      <span class="presence-time"><span id="timer">0:00</span><span id="timer-total" class="presence-total"> / 45:00</span></span>
+    </div>
+    <div class="tb-trail">
+      <button id="mic" class="icon-btn" aria-pressed="false" aria-label="Mute microphone" title="Mute microphone"><span data-icon="mic"></span></button>
+      <button id="fullscreen" class="icon-btn" aria-label="Enter full screen" title="Full screen lets Ctrl+W, Ctrl+N and Ctrl+T reach Neovim" hidden><span data-icon="expand"></span></button>
+      <button id="handoff" class="pill pill-strong" title="Done talking: the interviewer replies now"><span data-icon="handover"></span>Hand over<span class="pill-keys" data-keys="ctrl enter"></span></button>
+      <button id="end" class="pill pill-danger">End</button>
+    </div>
+  </header>
+
+  <div id="layout" class="layout">
+    <section id="left" class="pane pane-left">
+      <section id="pad-card" class="card pad-card" data-open="true">
+        <button id="pad-toggle" class="card-head pad-head" aria-expanded="true" aria-controls="pad-body">
+          <span class="card-title">Problem</span>
+          <span class="pad-badge" id="pad-badge" hidden>New</span>
+          <span class="pad-chevron" data-icon="chevronDown"></span>
+        </button>
+        <div class="pad-body" id="pad-body"><div class="pad-clip"><div id="pad" class="pad"><span class="pad-empty">The interviewer will put the problem here.</span></div>
+          <div id="pad-grip" class="pad-grip" title="Drag to resize; double-click to reset" aria-hidden="true"></div></div></div>
+      </section>
+      <section id="editor-wrap" class="card window">
+        <header class="card-head window-head">
+          <span class="window-lights" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span id="editor-label" class="window-title">solution.py</span>
+          <span id="editor-kind" class="window-kind"></span>
+        </header>
+        <div id="editor" class="editor"></div>
+      </section>
+      <section id="board-wrap" class="card window board-wrap" hidden><div id="board"></div></section>
+      <section id="voice-stage" class="stage" hidden>
+        <canvas id="orb" class="stage-orb" aria-hidden="true"></canvas>
+        <p id="stage-state" class="stage-state">Listening</p>
+        <p id="stage-int" class="stage-line"></p>
+        <p id="stage-you" class="stage-you"></p>
+      </section>
+    </section>
+
+    <div id="splitter" class="splitter" role="separator" aria-orientation="vertical" aria-label="Resize panes"
+      aria-valuemin="32" aria-valuemax="78" tabindex="0"></div>
+
+    <section id="right" class="pane pane-right">
+      <section id="output-panel" class="card panel">
+        <header class="card-head">
+          <span class="card-title">Output</span>
+          <div id="run-bar" class="card-actions">
+            <span class="card-keys" data-keys="ctrl shift enter"></span>
+            <button id="run" class="pill pill-small"><span data-icon="run"></span>Run</button>
+          </div>
+        </header>
+        <pre id="console" class="console" data-empty="Run your code to see what it prints."></pre>
+      </section>
+      <section id="convo-panel" class="card panel convo-panel" hidden>
+        <header class="card-head"><span class="card-title">Conversation</span><span class="card-sub" id="convo-count"></span></header>
+        <div id="convo" class="convo" data-empty="The conversation so far shows here."></div>
+      </section>
+      <section id="preview-wrap" class="card panel preview-panel" hidden>
+        <header class="card-head">
+          <span class="card-title">Preview</span>
+          <span id="preview-status" class="status" data-tone="idle">Rendering</span>
+        </header>
+        <div class="preview-frame">
+          <iframe id="preview" class="preview" sandbox="allow-scripts" title="Preview of your component"></iframe>
+          <pre id="preview-error" class="preview-error" hidden></pre>
+        </div>
+      </section>
+      <section id="server-wrap" class="card panel server-panel" hidden>
+        <header class="card-head">
+          <span class="card-title">Requests</span>
+          <span id="server-status" class="status" data-tone="idle">Starting</span>
+          <button id="server-restart" class="icon-btn icon-btn-small" type="button" aria-label="Restart your server" title="Restart your server (Ctrl+Shift+Enter)"><span data-icon="undo"></span></button>
+        </header>
+        <div id="server-requests" class="server-requests"></div>
+      </section>
+      <section id="server-log-wrap" class="card panel server-log-panel" hidden>
+        <header class="card-head"><span class="card-title">Server log</span><span class="card-sub">Output and crashes</span></header>
+        <pre id="server-log" class="console server-log" data-empty="Your server's output shows here."></pre>
+      </section>
+      <section id="notes-wrap" class="card panel" hidden>
+        <header class="card-head">
+          <label class="card-title" for="notes">Notes</label>
+          <span class="card-sub">The interviewer reads these</span>
+        </header>
+        <textarea id="notes" class="notes" spellcheck="false" placeholder="Requirements, API, schema, numbers…"></textarea>
+      </section>
+    </section>
+  </div>
+
+  <footer id="dock" class="dock">
+    <div class="captions" id="caption-box">
+      <p class="cap cap-int"><span class="cap-who">Interviewer</span><span id="cap-int" class="cap-text"></span></p>
+      <p class="cap cap-you"><span class="cap-who">You</span><span id="cap-you" class="cap-text"></span></p>
+      <p class="cap-empty">Captions appear here as you both talk.</p>
+    </div>
+    <div class="composer">
+      <textarea id="typed" rows="1" placeholder="Type to the interviewer" aria-label="Type to the interviewer"></textarea>
+      <span class="composer-hint" data-keys="enter"></span>
+    </div>
+  </footer>
+
+  <div id="notices" class="notices"></div>
+</div>
+
+<!-- ============ results ============ -->
+<main id="results" class="view results" hidden>
+  <a id="results-back" class="results-back" href="#/history"><span data-icon="arrowRight"></span><span class="results-back-label">All rounds</span></a>
+  <p id="results-meta" class="eyebrow results-meta"></p>
+  <div id="scoring" class="scoring" role="status">
+    <canvas id="scoring-orb" class="scoring-orb" aria-hidden="true"></canvas>
+    <h1 class="display small">Scoring your round.</h1>
+    <p>Usually 2 to 4 minutes.</p>
+    <p id="scoring-elapsed" class="scoring-elapsed">0:00</p>
+    <div id="scoring-away" class="scoring-away" hidden>
+      <button id="scoring-browse" class="pill" type="button">Go to Today<span data-icon="arrowRight"></span></button>
+      <p>Scoring continues if you leave. You'll get a notice when it's done.</p>
+    </div>
+  </div>
+  <article id="scorecard" class="scorecard"></article>
+  <footer id="results-foot" class="results-foot" hidden>
+    <p id="saved" class="saved"></p>
+    <div class="results-actions">
+      <a class="ghost" href="#/history" id="results-history">All rounds</a>
+      <button id="again" class="cta" type="button"><span class="cta-label">New interview</span><span class="cta-icon" data-icon="arrowRight"></span></button>
+    </div>
+  </footer>
+</main>
+
+<!-- ============ practice: a round's problem again, alone ============ -->
+<!-- ============ reps: timed drills of the Python and the building blocks (reps.js) ============ -->
+<main id="reps" class="view today reps" hidden>
+  <header class="page-head">
+    <p class="eyebrow" id="rp-eyebrow">Reps</p>
+    <h1 class="display small" id="rp-title">Reps.</h1>
+    <p class="today-sub" id="rp-sub"></p>
+  </header>
+  <div class="today-grid">
+    <div class="today-col">
+      <div id="rp-sets" class="set-cards"></div>
+      <section class="core rp-focus" id="rp-focus" aria-live="polite"></section>
+      <section class="core panel-list" id="rp-core-card" hidden>
+        <header class="list-head"><h3>The core</h3><span class="list-meta" id="rp-core-meta"></span></header>
+        <p class="rp-core-lede" id="rp-core-lede"></p>
+        <div id="rp-core" class="rp-core"></div>
+      </section>
+      <section class="core panel-list" id="rp-done-card" hidden>
+        <header class="list-head"><h3>Done today</h3><span class="list-meta" id="rp-done-meta"></span></header>
+        <div id="rp-done" class="rows"></div>
+      </section>
+    </div>
+    <div class="today-col">
+      <section class="core panel-list" id="rp-why-card" hidden>
+        <header class="list-head"><h3>Why these reps</h3></header>
+        <div id="rp-why" class="rp-why"></div>
+      </section>
+      <section class="core panel-list">
+        <header class="list-head"><h3>Building blocks</h3><span class="list-meta" id="rp-blocks-meta"></span></header>
+        <div id="rp-blocks" class="rp-deck"></div>
+      </section>
+      <section class="core panel-list">
+        <header class="list-head"><h3>Python</h3><span class="list-meta" id="rp-python-meta"></span></header>
+        <div id="rp-python" class="rp-deck"></div>
+      </section>
+      <p class="pb-sources" id="rp-about"></p>
+    </div>
+  </div>
+</main>
+
+<!-- ============ a one-off set: practice for one occasion, then gone (sets.js, scripts/sets.py) ============ -->
+<main id="set" class="view today set" hidden>
+  <header class="page-head">
+    <p class="eyebrow" id="st-eyebrow">One-off set</p>
+    <h1 class="display small" id="st-title">One-off set</h1>
+    <p class="today-sub" id="st-sub"></p>
+  </header>
+  <div id="st-body" class="set-body"></div>
+</main>
+
+<!-- ============ you: what the room knows about your practice (you.js) ============ -->
+<!-- ============ protocol: the 45 minutes, practiced (protocol.js, scripts/protocol.py) ============ -->
+<main id="protocol" class="view today protocol" hidden>
+  <header class="page-head">
+    <p class="eyebrow" id="pt-eyebrow">Protocol</p>
+    <h1 class="display small">A 45-minute coding round</h1>
+  </header>
+  <section class="core pt-order" aria-labelledby="pt-order-title">
+    <header class="list-head"><h3 id="pt-order-title">The order</h3><span class="list-meta">and what each part is scored on</span></header>
+    <ol class="pt-phases" id="pt-phases"></ol>
+  </section>
+  <div class="today-grid">
+    <div class="today-col">
+      <section class="core pt-focus" id="pt-focus" aria-live="polite"></section>
+      <section class="core panel-list">
+        <header class="list-head"><h3>Spoken drills</h3><span class="list-meta">with the interviewer</span></header>
+        <div id="pt-drills" class="pt-drills"></div>
+      </section>
+    </div>
+    <div class="today-col">
+      <section class="core panel-list" id="pt-blind-card">
+        <header class="list-head"><h3>Your edge list</h3><span class="list-meta" id="pt-blind-meta">from your hunts</span></header>
+        <div id="pt-kinds" class="pt-kinds"></div>
+      </section>
+      <section class="core panel-list" id="pt-rounds-card" hidden>
+        <header class="list-head"><h3>Moves made in your rounds</h3><span class="list-meta" id="pt-rounds-meta"></span></header>
+        <div id="pt-rounds" class="pt-rounds"></div>
+      </section>
+      <section class="core panel-list">
+        <header class="list-head"><h3>Every hunt</h3><span class="list-meta" id="pt-all-meta"></span></header>
+        <div id="pt-all" class="pt-all"></div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<!-- one edge hunt, in an editor -->
+<main id="hunt" class="view practice hunt" hidden>
+  <header class="toolbar practice-bar">
+    <div class="tb-lead">
+      <a class="icon-btn" href="#/protocol" aria-label="Back to Protocol" title="Back to Protocol"><span data-icon="back"></span></a>
+      <span class="tb-title" id="ht-title">Edge hunt</span>
+      <span class="tb-sub" id="ht-sub">Tests only: don't solve it</span>
+    </div>
+    <div class="presence practice-clock" title="Time on this hunt. Pauses when you switch away.">
+      <span class="presence-label" id="ht-clock-label">Goal</span><span class="presence-sep"></span><span class="presence-time" id="ht-timer">0:00</span>
+    </div>
+    <div class="tb-trail">
+      <button class="pill pill-white" id="ht-check" type="button" title="Check your tests (Ctrl+Enter)"><span data-icon="run"></span>Check my tests</button>
+    </div>
+  </header>
+  <div id="ht-layout" class="layout practice-layout">
+    <section class="pane pane-left">
+      <section class="card pad-card" data-open="true">
+        <div class="card-head"><span class="card-title">The problem</span><span class="card-sub" id="ht-sig"></span></div>
+        <div class="pad ht-prompt" id="ht-prompt"></div>
+      </section>
+      <section class="card window">
+        <div class="card-head window-head">
+          <span class="window-lights" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="window-title">tests.py</span><span class="window-kind">asserts only</span>
+        </div>
+        <div id="ht-editor" class="rep-editor-host"></div>
+      </section>
+    </section>
+    <div id="ht-splitter" class="splitter" role="separator" aria-orientation="vertical" aria-label="Resize panes" tabindex="0"></div>
+    <section class="pane pane-right">
+      <section class="card panel practice-side">
+        <div class="card-head"><span class="card-title" id="ht-side-title">What your tests catch</span><span class="card-sub" id="ht-side-sub"></span></div>
+        <div class="practice-tab ht-side" id="ht-side"></div>
+      </section>
+    </section>
+  </div>
+</main>
+
+<main id="you" class="view today you" hidden>
+  <header class="page-head">
+    <p class="eyebrow" id="yu-eyebrow">You</p>
+    <h1 class="display small" id="yu-title">Your progress.</h1>
+    <p class="today-sub" id="yu-sub"></p>
+  </header>
+  <div class="today-grid">
+    <div class="today-col">
+      <section class="core yu-next" id="yu-next"></section>
+      <section class="core panel-list">
+        <header class="list-head"><h3>Trends</h3><span class="list-meta">by week</span></header>
+        <div id="yu-trends" class="yu-trends"></div>
+      </section>
+      <section class="core panel-list">
+        <header class="list-head"><h3>Recurring mistakes</h3></header>
+        <div id="yu-hurts" class="yu-body"></div>
+      </section>
+    </div>
+    <div class="today-col">
+      <section class="core panel-list" id="yu-loop-card" hidden>
+        <header class="list-head"><h3>Repetition</h3><span class="list-meta">last 30 days</span></header>
+        <div id="yu-loop" class="yu-body"></div>
+      </section>
+      <section class="core panel-list">
+        <header class="list-head"><h3>How you practice</h3><span class="list-meta">last 14 days</span></header>
+        <div id="yu-habits" class="yu-body"></div>
+      </section>
+      <section class="core panel-list" id="yu-mocks-card" hidden>
+        <header class="list-head"><h3>Mock rounds</h3><a class="list-link" href="#/history">All rounds</a></header>
+        <div id="yu-mocks" class="yu-body"></div>
+      </section>
+      <section class="core panel-list">
+        <header class="list-head"><h3>What the app changed for you</h3></header>
+        <div id="yu-adapted" class="rp-why"></div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<!-- one rep, in an editor -->
+<main id="rep" class="view practice rep" hidden>
+  <header class="toolbar practice-bar">
+    <div class="tb-lead">
+      <a class="icon-btn" id="rep-back" href="#/reps" aria-label="Back to reps" title="Back to reps"><span data-icon="back"></span></a>
+      <span class="tb-title" id="rep-title">Rep</span>
+      <span class="tb-sub" id="rep-sub"></span>
+    </div>
+    <div class="presence practice-clock" id="rep-clock" title="Time on this rep. Pauses while you're away.">
+      <span class="presence-label" id="rep-clock-label">Goal</span><span class="presence-sep"></span><span class="presence-time" id="rep-timer">0:00</span>
+    </div>
+    <div class="tb-trail">
+      <button class="pill" id="rep-show" type="button"><span data-icon="book"></span>Show me</button>
+      <button class="pill pill-white" id="rep-run" type="button"><span data-icon="run"></span>Run tests</button>
+    </div>
+  </header>
+  <div id="rep-layout" class="layout practice-layout">
+    <section class="pane pane-left">
+      <section class="card pad-card" data-open="true">
+        <div class="card-head"><span class="card-title" id="rep-kind">Task</span><span class="card-sub" id="rep-task-sub"></span></div>
+        <div class="pad" id="rep-task"></div>
+      </section>
+      <section class="card window">
+        <div class="card-head window-head">
+          <span class="window-lights" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="window-title">solution.py</span><span class="window-kind">Monaco, Vim keys</span>
+        </div>
+        <div id="rep-editor" class="rep-editor-host"></div>
+      </section>
+    </section>
+    <div id="rep-splitter" class="splitter" role="separator" aria-orientation="vertical" aria-label="Resize panes" tabindex="0"></div>
+    <section class="pane pane-right">
+      <section class="card panel practice-side">
+        <div class="card-head"><span class="card-title" id="rep-side-title">Tests</span><span class="card-sub" id="rep-side-sub"></span></div>
+        <div class="practice-tab rep-side" id="rep-side"></div>
+      </section>
+    </section>
+  </div>
+</main>
+
+<main id="practice" class="view practice" hidden>
+  <header class="toolbar practice-bar">
+    <div class="tb-lead">
+      <a class="icon-btn" id="pr-back" href="#/" aria-label="Back to the round's report" title="Back to the report"><span data-icon="back"></span></a>
+      <span class="tb-title" id="pr-title">Practice</span>
+      <span class="tb-sub" id="pr-sub"></span>
+    </div>
+    <div class="presence practice-clock" title="Pauses while the page is hidden">
+      <span class="presence-label">Practice</span><span class="presence-sep"></span><span class="presence-time" id="pr-timer">0:00</span>
+    </div>
+    <div class="tb-trail">
+      <button class="pill" id="pr-reset" type="button"><span data-icon="undo"></span>Start over</button>
+      <button class="pill pill-white" id="pr-check" type="button"><span data-icon="check"></span>Check my work</button>
+    </div>
+  </header>
+  <div id="pr-layout" class="layout practice-layout">
+    <section class="pane pane-left">
+      <section id="pr-pad-card" class="card pad-card" data-open="true">
+        <button id="pr-pad-toggle" class="card-head pad-head" type="button" aria-expanded="true" aria-controls="pr-pad-body">
+          <span class="card-title">Problem</span><span class="card-sub" id="pr-parts-sub"></span><span class="pad-chevron" data-icon="chevronDown"></span></button>
+        <div class="pad-body" id="pr-pad-body"><div class="pad-clip"><div id="pr-pad" class="pad"></div></div></div>
+      </section>
+      <section id="pr-editor-wrap" class="card window">
+        <div class="card-head window-head">
+          <span class="window-lights" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span id="pr-file" class="window-title">App.tsx</span><span class="window-kind">Monaco, Vim keys</span>
+          <div class="card-actions"><button class="pill pill-small" id="pr-load-mine" type="button">Load round code</button></div>
+        </div>
+        <div id="pr-editor" class="editor"></div>
+      </section>
+    </section>
+    <div id="pr-splitter" class="splitter" role="separator" aria-orientation="vertical" aria-label="Resize panes" tabindex="0"></div>
+    <section class="pane pane-right">
+      <section class="card panel practice-side">
+        <div class="card-head practice-tabs">
+          <select id="pr-tab" aria-label="Panel"><option value="run">Preview</option><option value="check">Check</option><option value="answer">Answer key</option></select>
+        </div>
+        <div class="practice-tab" id="pr-run"></div>
+        <div class="practice-tab" id="pr-checkbox" hidden></div>
+        <div class="practice-tab" id="pr-answer" hidden></div>
+      </section>
+    </section>
+  </div>
+</main>
+
+<!-- ============ after a round: talking it over with the interviewer (talk.js) ============ -->
+<button id="talk-open" class="talk-fab" type="button" aria-controls="talk" aria-expanded="false" hidden>
+  <span class="talk-fab-orb" aria-hidden="true"></span><span id="talk-open-label">Talk it over</span></button>
+<aside id="talk" class="talk" aria-labelledby="talk-title" tabindex="-1" hidden>
+  <header class="talk-head">
+    <canvas id="talk-orb" class="talk-orb" aria-hidden="true"></canvas>
+    <div class="talk-heading"><h2 id="talk-title">Your interviewer</h2><p id="talk-round" class="talk-round"></p></div>
+    <button class="icon-btn icon-btn-small" id="talk-new" type="button" aria-label="Start a new conversation" title="Start a new conversation" hidden><span data-icon="undo"></span></button>
+    <button class="icon-btn icon-btn-small" id="talk-close" type="button" aria-label="Close" title="Close"><span data-icon="x"></span></button>
+  </header>
+  <div class="talk-scroll">
+    <div id="talk-list" class="talk-list" role="log" aria-label="Conversation"></div>
+    <button id="talk-jump" class="talk-jump" type="button" aria-label="Jump to the latest message" hidden><span data-icon="chevronDown"></span></button>
+  </div>
+  <div id="talk-starters" class="talk-starters" role="group" aria-label="Ways to start" hidden></div>
+  <form id="talk-form" class="talk-compose">
+    <div class="talk-box">
+      <textarea id="talk-input" rows="1" spellcheck="true" placeholder="Ask, push back, or paste code" aria-label="Message"></textarea>
+      <button id="talk-send" class="talk-send" type="submit" aria-label="Send" disabled><span data-icon="arrowRight"></span></button>
+    </div>
+    <p class="talk-hint"><span data-keys="enter"></span> sends <span class="talk-hint-dot"></span> <span data-keys="shift enter"></span> new line</p>
+  </form>
+</aside>
+
+<!-- ============ command palette ============ -->
+<div id="app-notices" class="notices app-notices"></div>
+
+<div id="palette" class="palette" hidden>
+  <div class="palette-scrim" id="palette-scrim"></div>
+  <div class="palette-panel" role="dialog" aria-modal="true" aria-label="Jump to">
+    <div class="palette-input"><span data-icon="search"></span><input id="palette-q" type="text" placeholder="Start a round, open a page…" autocomplete="off" spellcheck="false" aria-controls="palette-list"></div>
+    <div id="palette-list" class="palette-list" role="listbox"></div>
+    <footer class="palette-foot"><span><kbd>↑</kbd><kbd>↓</kbd>move</span><span><kbd>↵</kbd>open</span><span><kbd>esc</kbd>close</span></footer>
+  </div>
+</div>
+
+<dialog id="alert" class="alert">
+  <form method="dialog">
+    <h2 class="alert-title"></h2>
+    <p class="alert-text"></p>
+    <div class="alert-buttons">
+      <button value="cancel" class="pill"></button>
+      <button value="confirm" class="pill pill-white"></button>
+    </div>
+  </form>
+</dialog>
+
+<script src="/ui.js"></script>
+<script src="/orb.js"></script>
+<script src="/audio.js"></script>
+<script src="/editors.js"></script>
+<script src="/backend.js"></script>
+<script src="/review.js"></script>
+<script src="/talk.js"></script>
+<script src="/problems.js"></script>
+<script src="/reps.js"></script>
+<script src="/sets.js"></script>
+<script src="/loop.js"></script>
+<script src="/you.js"></script>
+<script src="/scoring.js"></script>
+<script src="/lesson.js"></script>
+<script src="/protocol.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>

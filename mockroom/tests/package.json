@@ -1,0 +1,8 @@
+{
+  "name": "mockroom-tests",
+  "private": true,
+  "description": "The browser tests' one dependency. npm install here, then npx playwright install chromium.",
+  "devDependencies": {
+    "playwright": "1.65.2"
+  }
+}

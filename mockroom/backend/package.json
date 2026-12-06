@@ -1,0 +1,9 @@
+{
+  "name": "mockroom-backend-runtime",
+  "private": true,
+  "description": "What a back-end round's server runs with: Express. Installed with `npm install` here; node:sqlite is built into Node 22.",
+  "type": "module",
+  "dependencies": {
+    "express": "5.3.0"
+  }
+}

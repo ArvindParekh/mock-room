@@ -1,0 +1,108 @@
+{
+ "verified": true,
+ "requirements": [
+  {
+   "requirement": "Return the length of the longest run of consecutive transactions with total at most the limit (Example 1 → 4)",
+   "yours": "missed",
+   "note": "Returns 3 on Example 1: `right - left` is one short: the window `amounts[left..right]` has `right - left + 1` items, so every length comes out one too small."
+  },
+  {
+   "requirement": "Return 0 when no run fits (Example 2: [10, 20], limit 5)",
+   "yours": "met",
+   "note": "Every amount is over the limit, so the window empties each pass and the length recorded is 0 (the off-by-one happens to be harmless here)."
+  },
+  {
+   "requirement": "An empty amounts list returns 0",
+   "yours": "met",
+   "note": "The loop never runs and `best` stays 0."
+  },
+  {
+   "requirement": "A limit of 0 returns 0",
+   "yours": "met",
+   "note": "Each amount is removed right after it's added, so 0 is recorded."
+  },
+  {
+   "requirement": "Single-element lists and lists where the whole run fits (e.g. [5] with limit 5 → 1, [1,2,3] with limit 100 → 3)",
+   "yours": "missed",
+   "note": "`[5]` with limit 5 returns 0 and `[1, 2, 3]` with limit 100 returns 2: `right - left` is one short: the window `amounts[left..right]` has `right - left + 1` items, so every length comes out one too small."
+  },
+  {
+   "requirement": "Fast enough for 100,000 amounts",
+   "yours": "met",
+   "note": "Each index is added once and removed at most once: O(n)."
+  }
+ ],
+ "tests": {
+  "tests": [
+   {
+    "src": "assert longest_run([3, 1, 2, 7, 4, 2, 1, 1, 5], 8) == 4",
+    "status": "failed",
+    "detail": "AssertionError: returned 3",
+    "line": 11,
+    "code": "best = max(best, right - left)"
+   },
+   {
+    "src": "assert longest_run([10, 20], 5) == 0",
+    "status": "passed",
+    "detail": ""
+   },
+   {
+    "src": "assert longest_run([], 5) == 0",
+    "status": "passed",
+    "detail": ""
+   },
+   {
+    "src": "assert longest_run([1, 2, 3], 0) == 0",
+    "status": "passed",
+    "detail": ""
+   },
+   {
+    "src": "assert longest_run([5], 5) == 1",
+    "status": "failed",
+    "detail": "AssertionError: returned 0",
+    "line": 11,
+    "code": "best = max(best, right - left)"
+   },
+   {
+    "src": "assert longest_run([5], 4) == 0",
+    "status": "passed",
+    "detail": ""
+   },
+   {
+    "src": "assert longest_run([1, 2, 3], 100) == 3",
+    "status": "failed",
+    "detail": "AssertionError: returned 2",
+    "line": 11,
+    "code": "best = max(best, right - left)"
+   },
+   {
+    "src": "assert longest_run([9, 1, 1, 9], 2) == 2",
+    "status": "failed",
+    "detail": "AssertionError: returned 1",
+    "line": 11,
+    "code": "best = max(best, right - left)"
+   },
+   {
+    "src": "assert longest_run([1] * 100_000, 1_000_000_000) == 100_000",
+    "status": "failed",
+    "detail": "AssertionError: returned 99999",
+    "line": 11,
+    "code": "best = max(best, right - left)"
+   },
+   {
+    "src": "assert longest_run([10_000] * 100_000, 50_000) == 5",
+    "status": "failed",
+    "detail": "AssertionError: returned 4",
+    "line": 11,
+    "code": "best = max(best, right - left)"
+   }
+  ],
+  "load_error": "TypeError: 'list' object cannot be interpreted as an integer",
+  "missing": [],
+  "load_line": {
+   "line": 9,
+   "code": "best = max(best, right - left)"
+  }
+ },
+ "written": "2026-01-15T10:40:00"
+}

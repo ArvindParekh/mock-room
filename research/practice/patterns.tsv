@@ -1,0 +1,55 @@
+id	name	category	tier	signal
+hashmap	Hash map lookup	Arrays & Hashing	core	You need something you saw earlier (a complement, an index, a last position): keep a dict, so the second loop becomes one lookup.
+counting	Counting and grouping	Arrays & Hashing	core	Order doesn't matter, only how many of each: a Counter, or a canonical key that puts equivalent items in one bucket.
+prefix-sum	Prefix sums	Arrays & Hashing	core	Sums or counts over subarrays: running totals, plus a dict of earlier totals when the question is "how many subarrays hit k".
+index-hash	Index as hash	Arrays & Hashing	common	Values fall in 1..n and extra space is off limits: use the array's own positions as the set (mark by sign, or swap into place).
+divide-conquer	Divide and conquer	Arrays & Hashing	rare	Split in half, solve both, combine; counting pairs across the halves while merging is the merge-sort trick.
+simulation	Careful simulation	Arrays & Hashing	core	There is no trick: follow the rules exactly, with clean indices and the edge cases named before coding.
+design	Data structure design	Arrays & Hashing	core	A class with several operations and a target cost each: pick a structure per operation, then glue them (dict + list, dict + heap, dict + linked list).
+matrix	Matrix traversal	Math & Geometry	core	Walk a grid by layers, diagonals or in-place swaps; it's index bookkeeping, so draw a 3x3 first.
+math	Math and number tricks	Math & Geometry	common	Digits, carries, modulo, gcd or fast power, or a formula that replaces the loop.
+two-pointers	Two pointers from both ends	Two Pointers	core	Sorted input or a palindrome: start at both ends and move the side that can't be part of a better answer.
+read-write	Read and write pointers	Two Pointers	common	Rewrite an array in place: one pointer reads every item, the other marks where the next kept item goes.
+sliding-window	Variable sliding window	Sliding Window	core	Longest or shortest contiguous run that satisfies a condition: grow the right edge, shrink the left while it's invalid.
+fixed-window	Fixed-size window	Sliding Window	common	Every window of exactly k: add the item coming in, remove the item going out, never recount.
+monotonic-deque	Monotonic deque	Sliding Window	common	The max or min of a moving window: a deque of candidates in order, dropping the ones that can never win.
+stack	Stack for nesting	Stack	core	Things open and must close in reverse order (brackets, nested strings, undo): push on open, resolve on close.
+monotonic-stack	Monotonic stack	Stack	core	"Next greater or smaller element", or "how far does this bar reach": pop everything the new item beats.
+expression	Expression parsing	Stack	common	Evaluate a string of numbers, operators and parentheses: a stack of values and pending signs, recursion for each parenthesis.
+binary-search	Binary search on sorted data	Binary Search	core	Sorted or rotated input and O(log n) expected: each step keeps the half that must hold the answer.
+search-answer	Binary search on the answer	Binary Search	core	"The smallest (or largest) X that works", where the check flips only once as X grows: search X, check each guess with a greedy pass.
+linked-list	Linked list rewiring	Linked List	core	Reverse, merge, split or reorder nodes: a dummy head, and save next before you overwrite it.
+fast-slow	Fast and slow pointers	Linked List	core	A cycle, the middle, or kth from the end: two pointers at different speeds or a fixed gap apart.
+tree-dfs	Tree DFS, answer from the children	Trees	core	A node's answer combines its subtrees' answers: a recursive function that returns a value up.
+tree-state	Tree DFS, state passed down	Trees	core	The answer depends on the path from the root (bounds, running sum, max so far): pass it down as an argument.
+tree-bfs	Tree BFS by level	Trees	core	Anything per level, leftmost or rightmost, or nearest: a queue, one level at a time.
+bst	Binary search tree property	Trees	core	A BST: in-order is sorted, and every comparison throws away a whole subtree.
+tree-build	Building and serializing trees	Trees	common	Build or encode a tree from traversals: the root's position splits the rest into left and right.
+tree-graph	Tree as a graph	Trees	common	You need to move up the tree or by distance: record each node's parent, then BFS outward.
+tree-dp	DP on trees	Trees	rare	Each node returns two or more values (robbed or not, covered or not) so its parent can choose.
+trie	Trie	Tries	core	Many words with prefix questions, or a word hunt on a grid: a tree of characters shared across words.
+top-k	Heap for the top k	Heap / Priority Queue	core	The k largest, closest or most frequent: a heap of size k, or heapify and pop k times.
+k-way-merge	K-way merge	Heap / Priority Queue	common	Several sorted sources merged in order: a heap holding each source's current head.
+two-heaps	Two heaps	Heap / Priority Queue	common	A running median or two balanced halves: a max-heap for the low half, a min-heap for the high half.
+heap-schedule	Heap scheduling	Heap / Priority Queue	common	Events over time where you always take the best available one: sort by time, keep the available ones in a heap.
+intervals	Merge and compare intervals	Intervals	core	Intervals: sort by start (or by end), then one pass comparing each with the last one kept.
+sweep-line	Sweep line	Intervals	common	"How many overlap at once": +1 at each start and -1 at each end, sorted by time, or a min-heap of end times.
+greedy	Greedy choice	Greedy	core	A locally best choice that provably never hurts: usually sort, then commit in one pass.
+kadane	Kadane's running best	Greedy	core	Best contiguous subarray: at each element, either extend the current run or start a new one there.
+backtracking	Backtracking	Backtracking	core	All combinations, permutations or partitions, or a placement puzzle: choose, recurse, undo the choice, prune early.
+grid-dfs	Grid flood fill	Graphs	core	Connected regions in a grid: DFS or BFS from each unvisited cell, marking as you go.
+bfs	BFS shortest path	Graphs	core	Fewest steps in an unweighted graph or grid, many starting points at once when needed: BFS level by level.
+graph-dfs	Graph traversal	Graphs	core	Explicit nodes and edges: build an adjacency list, DFS or BFS with a visited set, then clone, count or check.
+topo-sort	Topological sort	Graphs	core	Prerequisites or "an order that respects these rules": count indegrees and peel off the zeros (Kahn), or DFS with three colors.
+union-find	Union-Find	Graphs	common	Groups that merge as edges arrive, or "are these two connected": disjoint sets with path compression.
+dijkstra	Weighted shortest path	Advanced Graphs	common	Weighted edges and the cheapest route: a min-heap of (cost, node); Bellman-Ford when the number of edges on the path is capped.
+mst	Minimum spanning tree	Advanced Graphs	rare	Connect everything at the least total cost: Prim's with a heap, or Kruskal's with sorting and Union-Find.
+dp-1d	1-D DP	1-D Dynamic Programming	core	The answer at i depends on a few earlier answers (take or skip, ways to get here): define dp[i] in words, then the recurrence.
+dp-knapsack	Knapsack and coin change	1-D Dynamic Programming	core	Choose items to reach a target sum or capacity (count the ways, fewest items, possible at all): DP over the target value.
+dp-lis	Subsequence DP (LIS family)	1-D Dynamic Programming	common	The best subsequence where each element must follow a rule from an earlier one: dp[i] over all j before i.
+palindrome	Palindromes	1-D Dynamic Programming	common	Palindromic substrings or subsequences: expand around each center, or DP over (i, j).
+dp-grid	Grid DP	2-D Dynamic Programming	core	Paths through a grid that only move right or down: each cell from the cell above and the cell to the left.
+dp-strings	Two-sequence DP	2-D Dynamic Programming	core	Two strings compared, edited or matched: dp[i][j] over prefixes of both.
+dp-state	DP with states	2-D Dynamic Programming	common	A choice changes your mode (holding a stock, cooling down, k uses left): dp[i][state].
+dp-interval	Interval DP and games	2-D Dynamic Programming	rare	The answer for a range comes from splitting it, or two players take from the ends: dp[l][r].
+bits	Bit manipulation	Bit Manipulation	common	XOR cancels pairs, a mask tests one bit, n & (n - 1) drops the lowest set bit.

@@ -1,0 +1,7 @@
+# The room's files are read byte for byte (TSV columns, the patterns in prompts), so they keep LF everywhere,
+# whatever git's autocrlf says on Windows. Windows scripts keep CRLF.
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+*.png binary
+*.ico binary
