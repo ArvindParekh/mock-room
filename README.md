@@ -71,3 +71,6 @@ stay in this folder, and git ignores them, so pulling an update never touches th
 - Each round uses your Claude subscription: the interviewer, three independent scorers and an answer key, mostly on
   Opus. On a Pro plan, a couple of rounds can use a good part of a session's limit.
 - Never use it, or Pair, during a real assessment or interview.
+
+## License
+MIT (`LICENSE`). Use it, change it, share it.
